@@ -1,0 +1,1914 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>PromptC.html</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="data:image/png;base64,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">
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      color: #192938;
+      background: #f1f4f6;
+      font-size: 14px;
+      line-height: 1.55;
+      --paper: #fff;
+      --ink: #192938;
+      --muted: #566779;
+      --line: #dce4e9;
+      --control-line: #c8d4dc;
+      --soft: #f5f8fa;
+      --accent: #235749;
+      --accent-hover: #194437;
+      --accent-soft: #e8f3ef;
+      --danger: #a43636;
+      --danger-soft: #fff2f0;
+      --shadow: 0 12px 34px -27px #1f384a, 0 2px 4px #314d5808;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { min-width: 0; min-height: 100vh; margin: 0; }
+    h1, h2, p { margin: 0; }
+    button, input, textarea, select { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; opacity: .55; }
+    button, input, textarea, select {
+      -webkit-tap-highlight-color: transparent;
+    }
+    :focus-visible {
+      outline: 2px solid #2d806a;
+      outline-offset: 3px;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .app-header {
+      background: #fafcfc;
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner,
+    .app-frame {
+      width: min(100% - 56px, 1600px);
+      margin-inline: auto;
+    }
+    .header-inner {
+      min-height: 64px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 24px;
+    }
+    .brand {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      max-width: 100%;
+      gap: 11px;
+    }
+    .brand-mark {
+      display: block;
+      flex: 0 0 31px;
+      width: 31px;
+      height: 31px;
+    }
+    .brand-line {
+      display: flex;
+      align-items: baseline;
+      min-width: 0;
+      gap: 10px;
+    }
+    .brand h1 {
+      flex: none;
+      font-size: 21px;
+      font-weight: 720;
+      letter-spacing: -.045em;
+      white-space: nowrap;
+    }
+    .brand-version {
+      flex: none;
+      align-self: center;
+      padding: 1px 5px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--soft);
+      color: var(--muted);
+      font: 650 11px/1.5 ui-monospace, Menlo, Consolas, monospace;
+      white-space: nowrap;
+    }
+    .brand-attribution {
+      display: flex;
+      align-items: baseline;
+      min-width: 0;
+      gap: 2px;
+      margin-inline-start: -5px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .brand-credit-label { flex: none; }
+    .brand-credit {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      transform: translateY(37.19%);
+    }
+    .brand-credit:hover .brand-logo { opacity: .85; }
+    .brand-logo { display: block; width: 75.6px; min-width: 0; height: auto; object-fit: contain; }
+    .backup-controls,
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .button:hover:not(:disabled),
+    .row-copy:hover:not(:disabled),
+    .pin-button:hover:not(:disabled) { background: var(--soft); }
+    .button-line {
+      border-color: var(--control-line);
+      background: var(--paper);
+    }
+    #workspace-copy {
+      color: #214c85;
+      background: #eaf2ff;
+      border-color: #6988ad;
+    }
+    #workspace-copy:hover:not(:disabled) { background: #dce9ff; }
+    #workspace-copy:disabled {
+      opacity: 1;
+      color: #566779;
+      background: #eef1f4;
+      border-color: #cbd5e1;
+    }
+    .button-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .button-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .button-send {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+    .button-send:hover:not(:disabled) { background: #d6ebe3; }
+    .button-danger { color: var(--danger); }
+    .button-danger:hover:not(:disabled) { background: var(--danger-soft); }
+
+    .app-frame { padding-block: 24px 28px; }
+    .app-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, .98fr) 46px minmax(0, 1.95fr);
+      gap: 9px;
+      height: calc(100vh - 117px);
+      height: calc(100dvh - 117px);
+      min-height: 630px;
+    }
+    .workspace-transfer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      padding-block-start: 104px;
+    }
+    .workspace-transfer .button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+    }
+    .workspace-transfer .button-send { border-color: #b0cec3; }
+    .transfer-arrow {
+      --shape: polygon(0 28.6%, 60% 28.6%, 60% 0, 100% 50%, 60% 100%, 60% 71.4%, 0 71.4%);
+      width: 20px;
+      height: 14px;
+      background: currentColor;
+      -webkit-clip-path: var(--shape);
+      clip-path: var(--shape);
+    }
+    #send-workspace .transfer-arrow { transform: rotate(180deg); }
+    @media (forced-colors: active) {
+      .transfer-arrow { forced-color-adjust: none; background: ButtonText; }
+      .workspace-transfer button:disabled .transfer-arrow { background: GrayText; }
+    }
+    .workspace-panel,
+    .library-panel {
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .workspace-panel,
+    .library-panel,
+    .list-panel,
+    .detail-panel,
+    .editor-form {
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      min-height: 64px;
+      padding: 12px 18px;
+    }
+    .panel-header h2,
+    .dialog-header h2 {
+      font-size: 16px;
+      font-weight: 730;
+      letter-spacing: -.025em;
+    }
+    .workspace-panel .panel-header { padding-inline: 20px; }
+    .workspace-editor {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      gap: 11px;
+      padding: 0 20px 17px;
+    }
+    .workspace-field {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      background: #f7f9fa;
+      border-radius: 7px;
+    }
+    .workspace-editor textarea {
+      position: relative;
+      z-index: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      min-height: 15rem;
+      resize: none;
+      background: transparent;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+    }
+    .workspace-highlights {
+      position: absolute;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .workspace-highlight-content { position: relative; }
+    .workspace-measure { color: transparent; white-space: pre-wrap; overflow-wrap: break-word; }
+    .workspace-stripes { position: absolute; inset: 0; }
+    .workspace-stripe { position: absolute; background: #e4f2eb; }
+    .workspace-stripe[data-tone="1"] { background: #e8edfb; }
+    .workspace-note {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .library-bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 64px;
+      padding: 10px 14px 10px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .category-tabs {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      min-width: 0;
+      gap: 5px;
+      overflow: auto;
+      padding: 4px;
+      scrollbar-width: thin;
+    }
+    .filter-button {
+      min-height: 32px;
+      max-width: 15rem;
+      flex: 0 0 auto;
+      overflow: hidden;
+      padding: 4px 11px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .filter-button:hover { background: var(--soft); color: var(--ink); }
+    .filter-button[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+    .library-grid {
+      display: grid;
+      flex: 1;
+      grid-template-columns: minmax(237px, .77fr) minmax(0, 1.23fr);
+      min-height: 0;
+    }
+    .list-panel {
+      min-height: 0;
+      min-width: 0;
+      border-right: 1px solid var(--line);
+      background: #fafbfc;
+      border-bottom-left-radius: 13px;
+    }
+    .list-panel .panel-header { padding-inline: 15px; }
+    .list-search { padding: 0 15px 11px; }
+    .search-field > #search { padding-left: 32px; }
+    .search-field { position: relative; }
+    .search-field::before {
+      position: absolute;
+      inset: 12px auto auto 12px;
+      width: 10px;
+      height: 10px;
+      border: 1.6px solid var(--muted);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .search-field::after {
+      position: absolute;
+      inset: 21px auto auto 20px;
+      width: 5px;
+      height: 1.5px;
+      transform: rotate(45deg);
+      transform-origin: left;
+      background: var(--muted);
+      content: "";
+      pointer-events: none;
+    }
+    .prompt-count {
+      min-height: 30px;
+      padding: 0 16px 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .results {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      padding: 0 10px 10px;
+      scrollbar-width: thin;
+    }
+    .prompt-list,
+    .category-list {
+      display: grid;
+      gap: 5px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .prompt-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 5px 3px 0;
+      border: 1px solid transparent;
+      border-radius: 8px;
+    }
+    .prompt-row:focus-within,
+    .prompt-row:hover { background: var(--paper); border-color: var(--line); }
+    .prompt-row:has(.prompt-select[aria-pressed="true"]) {
+      border-color: #b9d8cb;
+      background: #eaf4f0;
+    }
+    .prompt-select,
+    .row-copy,
+    .pin-button {
+      min-height: 32px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+    }
+    .prompt-select {
+      display: grid;
+      min-width: 0;
+      gap: 2px;
+      padding: 5px 4px 5px 9px;
+      text-align: left;
+    }
+    .prompt-row-title,
+    .prompt-row-meta {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .prompt-row-title { font-weight: 650; }
+    .prompt-row-meta { color: var(--muted); font-size: 11px; }
+    .row-copy {
+      padding: 4px 7px;
+      color: var(--accent-hover);
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .pin-button {
+      min-width: 29px;
+      padding: 2px 4px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pin-button[aria-pressed="true"] { color: #8f580d; }
+    .list-empty {
+      margin: 7px 5px;
+      padding: 13px 11px;
+      border: 1px dashed var(--control-line);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-panel {
+      min-height: 0;
+      min-width: 0;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    .detail-empty {
+      display: grid;
+      flex: 1;
+      place-items: center;
+      min-height: 220px;
+      padding: 28px;
+      text-align: center;
+    }
+    .empty-mark {
+      position: relative;
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 13px;
+      border: 1px solid #cadfd6;
+      border-radius: 13px;
+      background: var(--accent-soft);
+    }
+    .empty-mark::before {
+      position: absolute;
+      inset: 10px auto auto 14px;
+      width: 16px;
+      height: 22px;
+      border: 1.5px solid #437766;
+      border-radius: 3px;
+      content: "";
+    }
+    .empty-mark::after {
+      position: absolute;
+      inset: 17px auto auto 18px;
+      width: 8px;
+      height: 1.5px;
+      background: #437766;
+      box-shadow: 0 5px #437766;
+      content: "";
+    }
+    .detail-empty h2 { font-size: 15px; font-weight: 700; }
+    .detail-empty p { margin-top: 6px; color: var(--muted); font-size: 13px; }
+    .editor-form {
+      flex: 1;
+      min-height: min-content;
+    }
+    .editor-fields {
+      display: grid;
+      flex: 1;
+      grid-template-rows: auto minmax(165px, 1fr) auto auto;
+      gap: 12px;
+      padding: 0 18px 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 5px;
+    }
+    .field > label {
+      color: #364b5d;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    input:not([type="file"]),
+    select,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--control-line);
+      border-radius: 7px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    input:not([type="file"]), select { min-height: 39px; }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+    textarea { display: block; resize: vertical; }
+    .text-editor {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Hiragino Sans", monospace;
+      font-size: 14px;
+      line-height: 1.65;
+      tab-size: 4;
+    }
+    .field .text-editor { flex: 1; min-height: 138px; padding: 9px 11px; }
+    .editor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+    }
+    .editor-footer .button-danger { margin-right: auto; }
+    .editor-footer .button-primary { min-width: 76px; }
+
+    .alert {
+      padding: 8px 11px;
+      border: 1px solid #efcbc6;
+      border-radius: 7px;
+      background: var(--danger-soft);
+      color: #8e2b2b;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .app-alert { margin-bottom: 12px; }
+    .form-alert { margin: 0 18px 11px; }
+    .toast {
+      position: fixed;
+      z-index: 1;
+      inset: auto auto 22px 50%;
+      max-width: min(420px, calc(100% - 48px));
+      padding: 10px 15px;
+      border-radius: 9px;
+      background: #213a32;
+      box-shadow: 0 3px 20px #213a3238;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    dialog {
+      width: min(460px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      box-shadow: 0 18px 60px #152b3f36;
+      color: var(--ink);
+    }
+    dialog::backdrop { background: #162a37a3; }
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .dialog-message { color: var(--muted); overflow-wrap: anywhere; }
+    .category-form-row {
+      display: flex;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .category-form-row .field { flex: 1 1 140px; }
+    .category-form-row button { min-height: 39px; }
+    .category-alert { margin-top: 10px; }
+    .category-list { margin-top: 14px; }
+    .category-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 0;
+      border-top: 1px solid var(--line);
+    }
+    .category-row > span { overflow-wrap: anywhere; }
+    .category-row button {
+      min-height: 33px;
+      padding: 4px 8px;
+      border: 1px solid var(--control-line);
+      border-radius: 6px;
+      background: var(--paper);
+      font-size: 12px;
+    }
+    .category-row button:hover { background: var(--soft); }
+    #copy-text { min-height: 126px; margin-top: 10px; }
+    kbd {
+      padding: 1px 4px;
+      border: 1px solid var(--control-line);
+      border-radius: 4px;
+      background: var(--soft);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    @media (max-width: 1100px) {
+      .header-inner, .app-frame { width: calc(100% - 36px); }
+      .app-layout { gap: 12px; }
+      .panel-header, .workspace-panel .panel-header { padding-inline: 14px; }
+      .workspace-editor { padding-inline: 14px; }
+    }
+    @media (max-width: 900px) {
+      .app-layout {
+        height: auto;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .workspace-transfer { flex-direction: row; justify-content: center; padding-block-start: 0; }
+      #send-workspace .transfer-arrow { transform: rotate(-90deg); }
+      #remove-workspace .transfer-arrow { transform: rotate(90deg); }
+      .workspace-editor textarea { min-height: 12rem; resize: vertical; }
+      .library-grid { min-height: 550px; }
+      .results { max-height: 520px; }
+    }
+    @media (max-width: 760px) {
+      .header-inner { column-gap: 12px; padding-block: 9px; }
+    }
+    @media (max-width: 610px) {
+      .header-inner, .app-frame { width: calc(100% - 24px); }
+      .brand, .brand-line { gap: 8px; }
+      .brand h1 { font-size: 18px; }
+      .brand-attribution { margin-inline-start: -3px; }
+      .brand-logo { width: 63px; }
+      .app-frame { padding-block: 12px 18px; }
+      .library-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .list-panel {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+      }
+      .results { max-height: 285px; }
+      .detail-panel { min-height: 230px; }
+      .editor-fields { padding-inline: 14px; }
+      .library-bar { padding-inline: 8px; }
+      .editor-footer { padding-inline: 14px; }
+      .backup-controls { gap: 4px; }
+      .backup-controls .button { padding-inline: 8px; font-size: 12px; }
+      .toast { bottom: 12px; max-width: calc(100% - 24px); }
+    }
+    @media (max-width: 420px) {
+      .brand, .brand-line { gap: 5px; }
+      .brand-mark { flex-basis: 25px; width: 25px; height: 25px; }
+      .brand h1 { font-size: 16px; }
+      .brand-version { padding-inline: 3px; font-size: 10px; }
+      .brand-attribution { margin-inline-start: -1px; font-size: 9px; }
+    }
+    @media (forced-colors: active) {
+      .filter-button[aria-pressed="true"],
+      .prompt-select[aria-pressed="true"],
+      .pin-button[aria-pressed="true"] {
+        outline: 1px solid Highlight;
+        outline-offset: -1px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-mark" src="data:image/png;base64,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" width="96" height="96" alt="">
+        <div class="brand-line">
+          <h1>PromptCashier</h1>
+          <span class="brand-version">v1.0.0</span>
+          <div class="brand-attribution">
+            <span class="brand-credit-label" lang="en">Created by</span>
+            <button id="official-site-trigger" class="brand-credit" type="button" aria-haspopup="dialog" aria-controls="official-site-dialog">
+              <img class="brand-logo" src="data:image/png;base64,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" width="228" height="76" alt="ヨシ！システム">
+              <span class="visually-hidden">公式サイトを開く</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="backup-controls" role="group" aria-label="バックアップ">
+        <button id="export-backup" class="button" type="button">バックアップを書き出す</button>
+        <button id="import-backup" class="button button-line" type="button">復元</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-frame">
+    <p id="app-alert" class="app-alert alert" role="alert" hidden></p>
+    <div class="app-layout">
+      <section class="workspace-panel" aria-labelledby="workspace-heading">
+        <div class="panel-header">
+          <h2 id="workspace-heading">作業欄</h2>
+          <button id="workspace-copy" class="button button-line" type="button" disabled>全文コピー</button>
+        </div>
+        <div class="workspace-editor">
+          <div class="workspace-field">
+            <div id="workspace-highlights" class="workspace-highlights" aria-hidden="true" hidden>
+              <div id="workspace-highlight-content" class="workspace-highlight-content text-editor">
+                <div id="workspace-measure" class="workspace-measure"></div>
+                <div id="workspace-stripes" class="workspace-stripes"></div>
+              </div>
+            </div>
+            <textarea id="workspace-textarea" class="text-editor" aria-labelledby="workspace-heading" aria-describedby="workspace-note" spellcheck="false" placeholder="ここに入力、またはプロンプトを送る"></textarea>
+          </div>
+          <p id="workspace-note" class="workspace-note">矢印で追加した本文は背景色で区別できます。色付きの塊を選んで削除できます。下書きはこのページを開いている間だけ保持されます。</p>
+        </div>
+      </section>
+
+      <div class="workspace-transfer" role="group" aria-label="作業欄の追加と削除">
+        <button id="send-workspace" class="button button-send" type="button" aria-label="作業欄へ追加" title="作業欄へ追加" disabled>
+          <span class="transfer-arrow" aria-hidden="true"></span>
+        </button>
+        <button id="remove-workspace" class="button button-line" type="button" aria-label="作業欄で選んだプロンプトの塊を削除" title="作業欄で選んだプロンプトの塊を削除" disabled>
+          <span class="transfer-arrow" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <section class="library-panel" aria-label="保存済みプロンプト">
+        <div class="library-bar">
+          <div id="category-tabs" class="category-tabs" role="group" aria-label="用途で絞り込む"></div>
+          <button id="manage-categories" class="button button-line" type="button" aria-haspopup="dialog">用途を管理</button>
+        </div>
+        <div class="library-grid">
+          <section class="list-panel" aria-labelledby="list-heading">
+            <div class="panel-header">
+              <h2 id="list-heading">プロンプト</h2>
+              <button id="new-prompt" class="button button-primary" type="button">新規登録</button>
+            </div>
+            <div class="list-search">
+              <label class="visually-hidden" for="search">タイトル・本文を検索</label>
+              <div class="search-field">
+                <input id="search" type="search" autocomplete="off" placeholder="タイトル・本文を検索">
+              </div>
+            </div>
+            <p id="prompt-count" class="prompt-count"></p>
+            <div class="results">
+              <ul id="prompt-list" class="prompt-list" aria-label="プロンプト一覧"></ul>
+              <p id="list-empty" class="list-empty">登録済みのプロンプトがありません。</p>
+            </div>
+          </section>
+
+          <section class="detail-panel" aria-label="プロンプトの詳細">
+            <div id="detail-empty" class="detail-empty">
+              <div>
+                <span class="empty-mark" aria-hidden="true"></span>
+                <h2>プロンプトの詳細</h2>
+                <p>一覧から選ぶか、新規登録してください。</p>
+              </div>
+            </div>
+            <form id="prompt-form" class="editor-form" hidden>
+              <div class="panel-header">
+                <h2>プロンプトの詳細</h2>
+              </div>
+              <div class="editor-fields">
+                <div class="field">
+                  <label for="prompt-title">タイトル</label>
+                  <input id="prompt-title" name="title" type="text" autocomplete="off" required>
+                </div>
+                <div class="field">
+                  <label for="prompt-body">本文</label>
+                  <textarea id="prompt-body" name="body" class="text-editor" spellcheck="false" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="prompt-category">用途</label>
+                  <select id="prompt-category" name="category">
+                    <option value="">未分類</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="prompt-memo">使い方・改善点</label>
+                  <textarea id="prompt-memo" name="memo" rows="2"></textarea>
+                </div>
+              </div>
+              <p id="form-alert" class="form-alert alert" role="alert" hidden></p>
+              <div class="editor-footer">
+                <button id="delete-prompt" class="button button-danger" type="button" hidden>削除</button>
+                <button id="save-prompt" class="button button-primary" type="submit">保存</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+
+  <dialog id="official-site-dialog" aria-labelledby="official-site-title" aria-describedby="official-site-message official-site-destination">
+    <div class="dialog-header">
+      <h2 id="official-site-title">公式サイトを開きますか？</h2>
+    </div>
+    <p id="official-site-message" class="dialog-message">公式ホームページを別のタブで開きます。この操作にはインターネット接続が必要です。</p>
+    <p id="official-site-destination" class="dialog-message"></p>
+    <form method="dialog" class="dialog-footer">
+      <button class="button button-line" type="submit" autofocus>キャンセル</button>
+      <button id="official-site-confirm" class="button button-primary" type="submit">公式サイトを開く</button>
+    </form>
+  </dialog>
+
+  <dialog id="category-dialog" aria-labelledby="category-dialog-heading">
+    <div class="dialog-header">
+      <h2 id="category-dialog-heading">用途を管理</h2>
+      <button id="close-categories" class="button button-line" type="button">閉じる</button>
+    </div>
+    <form id="category-form">
+      <div class="category-form-row">
+        <div class="field">
+          <label for="category-name">用途名</label>
+          <input id="category-name" type="text" autocomplete="off" required>
+        </div>
+        <button id="category-submit" class="button button-primary" type="submit">追加</button>
+        <button id="category-cancel-edit" class="button button-line" type="button" hidden>キャンセル</button>
+      </div>
+      <p id="category-alert" class="category-alert alert" role="alert" hidden></p>
+    </form>
+    <ul id="category-list" class="category-list" aria-label="登録済みの用途"></ul>
+  </dialog>
+
+  <dialog id="confirmation-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="dialog-header">
+      <h2 id="confirm-title">確認</h2>
+    </div>
+    <p id="confirm-message" class="dialog-message"></p>
+    <form method="dialog" class="dialog-footer">
+      <button id="confirm-cancel" class="button button-line" type="submit" value="cancel" autofocus>キャンセル</button>
+      <button id="confirm-accept" class="button button-primary" type="submit" value="confirm">続ける</button>
+    </form>
+  </dialog>
+
+  <dialog id="copy-dialog" aria-labelledby="copy-heading" aria-describedby="copy-help">
+    <div class="dialog-header">
+      <h2 id="copy-heading">本文をコピー</h2>
+    </div>
+    <p id="copy-help" class="dialog-message">選択した本文を <kbd>⌘C</kbd> または <kbd>Ctrl+C</kbd> でコピーしてください。</p>
+    <textarea id="copy-text" class="text-editor" aria-label="コピーする本文" readonly></textarea>
+    <form method="dialog" class="dialog-footer">
+      <button class="button button-line" type="submit">閉じる</button>
+    </form>
+  </dialog>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const STORAGE_KEY = 'promptcashier.preview.library';
+    const VERSION = 1;
+    const RESTORE_LIMITS = {
+      bytes: 16 * 1024 * 1024,
+      categories: 1_000,
+      prompts: 10_000,
+      id: 128,
+      name: 1_024,
+      title: 2_048,
+      body: 1_048_576,
+      memo: 131_072,
+    };
+    const OFFICIAL_SITE_URL = 'https://yoshi-system.childsdaysmemory.com';
+    const byId = (id) => document.getElementById(id);
+    const workspace = byId('workspace-textarea');
+    const workspaceHighlights = byId('workspace-highlights');
+    const workspaceHighlightContent = byId('workspace-highlight-content');
+    const workspaceMeasure = byId('workspace-measure');
+    const workspaceStripes = byId('workspace-stripes');
+    const workspaceCopy = byId('workspace-copy');
+    const sendWorkspace = byId('send-workspace');
+    const removeWorkspace = byId('remove-workspace');
+    const categoryTabs = byId('category-tabs');
+    const search = byId('search');
+    const promptList = byId('prompt-list');
+    const promptForm = byId('prompt-form');
+    const promptTitle = byId('prompt-title');
+    const promptBody = byId('prompt-body');
+    const promptCategory = byId('prompt-category');
+    const promptMemo = byId('prompt-memo');
+    const formAlert = byId('form-alert');
+    const deletePrompt = byId('delete-prompt');
+    const categoryDialog = byId('category-dialog');
+    const categoryForm = byId('category-form');
+    const categoryName = byId('category-name');
+    const categoryList = byId('category-list');
+    const categoryAlert = byId('category-alert');
+    const confirmation = byId('confirmation-dialog');
+    const backupInput = byId('backup-file');
+    const appAlert = byId('app-alert');
+    const toast = byId('toast');
+    const officialSiteDialog = byId('official-site-dialog');
+
+    let library = { version: VERSION, categories: [], prompts: [] };
+    const searchablePrompts = new WeakMap();
+    const promptRows = new Map();
+    let promptIndex = { source: null, sorted: [], byId: new Map() };
+    let storedSnapshot = null;
+    let recoveryRequired = false;
+    let filter = 'all';
+    let editor = null;
+    let editorRevision = 0;
+    let categoryToEdit = null;
+    let workspaceRange = [0, 0];
+    let workspaceBlocks = [];
+    let nextWorkspaceBlockId = 0;
+    let markedWorkspaceValue = workspace.value;
+    let workspaceSelection = null;
+    let workspaceComposition = null;
+    let workspacePaint = 0;
+    let workspacePaintLayout = null;
+    let toastTimer;
+
+    function message(element, value = '') {
+      element.textContent = value;
+      element.hidden = !value;
+    }
+
+    function feedback(value) {
+      clearTimeout(toastTimer);
+      message(toast, value);
+      toastTimer = setTimeout(() => message(toast), 3600);
+    }
+
+    function element(tag, text = '', className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    function button(text, className, action) {
+      const node = element('button', text, className);
+      node.type = 'button';
+      node.addEventListener('click', action);
+      return node;
+    }
+
+    function normalize(text) {
+      return text.normalize('NFKC').toLowerCase();
+    }
+
+    function isReservedCategoryName(key) {
+      return key === '未分類' || key === 'すべて';
+    }
+
+    function hasText(value) {
+      return typeof value === 'string' && value.trim().length > 0;
+    }
+
+    function newId(prefix) {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      return `${prefix}-${Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
+    }
+
+    class RestoreLimitError extends Error {}
+
+    function checkRestoreLength(value, max, label) {
+      if (typeof value === 'string' && value.length > max) {
+        throw new RestoreLimitError(`${label}の長さが復元の上限（${max.toLocaleString('ja-JP')}文字相当）を超えています。`);
+      }
+    }
+
+    function checkRestoreLimits({ categories, prompts }) {
+      const limits = RESTORE_LIMITS;
+      if (categories.length > limits.categories) {
+        throw new RestoreLimitError('用途の件数が復元の上限（1,000件）を超えています。');
+      }
+      if (prompts.length > limits.prompts) {
+        throw new RestoreLimitError('プロンプトの件数が復元の上限（10,000件）を超えています。');
+      }
+      for (const category of categories) {
+        checkRestoreLength(category?.id, limits.id, '用途ID');
+        checkRestoreLength(category?.name, limits.name, '用途名');
+      }
+      for (const prompt of prompts) {
+        checkRestoreLength(prompt?.id, limits.id, 'プロンプトID');
+        checkRestoreLength(prompt?.categoryId, limits.id, '用途ID');
+        checkRestoreLength(prompt?.title, limits.title, 'タイトル');
+        checkRestoreLength(prompt?.body, limits.body, '本文');
+        checkRestoreLength(prompt?.memo, limits.memo, '使い方・改善点');
+      }
+    }
+
+    function parseLibrary(source, restoring = false) {
+      const data = JSON.parse(source);
+      if (data?.version !== VERSION || !Array.isArray(data.categories) || !Array.isArray(data.prompts)) {
+        throw new Error('Unsupported backup structure');
+      }
+
+      if (restoring) checkRestoreLimits(data);
+      const categoryIds = new Set();
+      const categoryNames = new Set();
+      const categories = data.categories.map((item) => {
+        if (!hasText(item?.id) || item.id === 'all' || item.id === 'uncategorized' || !hasText(item.name)) {
+          throw new Error('Invalid category');
+        }
+        const name = item.name.trim();
+        const nameKey = normalize(name);
+        if (categoryIds.has(item.id) || categoryNames.has(nameKey) || isReservedCategoryName(nameKey)) {
+          throw new Error('Duplicate category');
+        }
+        categoryIds.add(item.id);
+        categoryNames.add(nameKey);
+        return { id: item.id, name };
+      });
+
+      const promptIds = new Set();
+      const prompts = data.prompts.map((item) => {
+        if (!hasText(item?.id) || promptIds.has(item.id) || !hasText(item.title) || !hasText(item.body) ||
+            (item.categoryId !== null && !categoryIds.has(item.categoryId)) || typeof item.memo !== 'string' ||
+            typeof item.pinned !== 'boolean' || !Number.isSafeInteger(item.updatedAt) || item.updatedAt < 0) {
+          throw new Error('Invalid prompt');
+        }
+        promptIds.add(item.id);
+        return {
+          id: item.id,
+          title: item.title.trim(),
+          body: item.body,
+          categoryId: item.categoryId,
+          memo: item.memo,
+          pinned: item.pinned,
+          updatedAt: item.updatedAt,
+        };
+      });
+
+      return { version: VERSION, categories, prompts };
+    }
+
+    function loadLibrary() {
+      try {
+        storedSnapshot = localStorage.getItem(STORAGE_KEY);
+      } catch {
+        message(appAlert, 'この場所ではブラウザの保存領域を利用できません。Safariの通常ウインドウで同じHTMLを開いてください。');
+        return;
+      }
+      if (storedSnapshot !== null) {
+        try {
+          library = parseLibrary(storedSnapshot);
+        } catch {
+          recoveryRequired = true;
+          message(appAlert, '保存データを読み込めませんでした。以前のバックアップがあれば「復元」から読み込めます。');
+        }
+      }
+    }
+
+    function captureSaveState() {
+      const snapshot = storedSnapshot;
+      const shownLibrary = library;
+      const shownEditor = editor;
+      const revision = editorRevision;
+      const categoryOpen = categoryDialog.open;
+      const categoryId = categoryToEdit;
+      const categoryText = categoryName.value;
+      return {
+        snapshot,
+        isCurrent: () => library === shownLibrary && storedSnapshot === snapshot && editor === shownEditor &&
+          editorRevision === revision && categoryDialog.open === categoryOpen && categoryToEdit === categoryId &&
+          categoryName.value === categoryText && !confirmation.open,
+      };
+    }
+
+    async function saveLibrary(next, { errorTarget = appAlert, recovering = false, state = captureSaveState(), onSaved } = {}) {
+      if (recoveryRequired && !recovering) {
+        message(errorTarget, '保存データを読み込めないため、更新できません。先にバックアップを復元してください。');
+        return false;
+      }
+      const lockError = 'この環境では安全な保存に必要なロックを利用できません。対応ブラウザの通常ウインドウでこのHTMLを開いてください。';
+      let committed = false;
+      try {
+        const locks = navigator.locks;
+        if (typeof locks?.request !== 'function') {
+          message(errorTarget, lockError);
+          return false;
+        }
+        const json = JSON.stringify(next);
+        return await locks.request(`${STORAGE_KEY}.write`, { mode: 'exclusive', ifAvailable: true }, (lock) => {
+          if (!lock) {
+            message(errorTarget, 'ほかの保存処理が進行中です。少し待ってからやり直してください。');
+            return false;
+          }
+          if (!state.isCurrent()) {
+            message(appAlert, '操作中に画面またはデータが変わりました。内容を確認してから操作をやり直してください。');
+            return false;
+          }
+          try {
+            if (localStorage.getItem(STORAGE_KEY) !== state.snapshot) {
+              message(errorTarget, '別のタブで保存データが変わりました。入力を控えてから、このHTMLを開き直してください。');
+              return false;
+            }
+            if (json !== state.snapshot) localStorage.setItem(STORAGE_KEY, json);
+          } catch {
+            message(errorTarget, 'ブラウザに保存できませんでした。保存領域の空き容量やブラウザの設定を確認してください。');
+            return false;
+          }
+          storedSnapshot = json;
+          library = next;
+          recoveryRequired = false;
+          committed = true;
+          message(errorTarget);
+          message(appAlert);
+          onSaved?.();
+          return true;
+        });
+      } catch {
+        if (committed) {
+          message(appAlert, 'データは保存されました。表示を更新できないため、このHTMLを開き直してください。');
+        } else {
+          message(errorTarget, lockError);
+        }
+        return committed;
+      }
+    }
+
+    function sortedPrompts() {
+      if (promptIndex.source !== library.prompts) {
+        const sorted = [...library.prompts].sort((left, right) => Number(right.pinned) - Number(left.pinned) ||
+          right.updatedAt - left.updatedAt || left.title.localeCompare(right.title, 'ja') || left.id.localeCompare(right.id));
+        const byId = new Map(sorted.map((prompt) => [prompt.id, prompt]));
+        for (const id of promptRows.keys()) {
+          if (!byId.has(id)) promptRows.delete(id);
+        }
+        promptIndex = { source: library.prompts, sorted, byId };
+      }
+      return promptIndex.sorted;
+    }
+
+    function matches() {
+      const query = search.value ? normalize(search.value).trim() : '';
+      const prompts = sortedPrompts();
+      if (!query && filter === 'all') return prompts;
+      const categoryId = filter === 'uncategorized' ? null : filter;
+      const terms = query ? query.split(/\s+/u) : [];
+      return prompts.filter((prompt) => {
+        if (filter !== 'all' && prompt.categoryId !== categoryId) return false;
+        if (!terms.length) return true;
+        let searchable = searchablePrompts.get(prompt);
+        if (searchable === undefined) {
+          searchable = normalize(`${prompt.title}\n${prompt.body}`);
+          searchablePrompts.set(prompt, searchable);
+        }
+        return terms.every((term) => searchable.includes(term));
+      });
+    }
+
+    function renderTabs(focus = false) {
+      const items = [{ id: 'all', name: 'すべて' }, { id: 'uncategorized', name: '未分類' }, ...library.categories];
+      let activeTab;
+      categoryTabs.replaceChildren(...items.map(({ id, name }) => {
+        const tab = button(name, 'filter-button', () => {
+          filter = id;
+          renderTabs(true);
+          renderList();
+        });
+        tab.setAttribute('aria-pressed', String(id === filter));
+        tab.title = name;
+        if (id === filter) activeTab = tab;
+        return tab;
+      }));
+      if (focus) activeTab?.focus();
+    }
+
+    function createPromptRow(id) {
+      const row = element('li', '', 'prompt-row');
+      row.dataset.promptId = id;
+      const select = element('button', '', 'prompt-select');
+      const pin = element('button', '', 'pin-button');
+      const copy = element('button', 'コピー', 'row-copy');
+      select.type = pin.type = copy.type = 'button';
+      const title = element('span', '', 'prompt-row-title');
+      const category = element('span', '', 'prompt-row-meta');
+      select.append(title, category);
+      row.append(select, pin, copy);
+      return { row, select, pin, copy, title, category, shownTitle: null, categoryName: null, pinned: null, selected: null };
+    }
+
+    function updatePromptRow(entry, prompt, categoryName, selected) {
+      if (entry.shownTitle !== prompt.title) {
+        entry.title.textContent = prompt.title;
+        entry.pin.setAttribute('aria-label', `「${prompt.title}」を固定`);
+        entry.copy.setAttribute('aria-label', `「${prompt.title}」をコピー`);
+      }
+      if (entry.pinned !== prompt.pinned) {
+        entry.pin.textContent = prompt.pinned ? '★' : '☆';
+        entry.pin.setAttribute('aria-pressed', String(prompt.pinned));
+        entry.pin.title = prompt.pinned ? '固定を解除' : '一覧の上に固定';
+      }
+      if (entry.categoryName !== categoryName) entry.category.textContent = categoryName;
+      if (entry.selected !== selected) entry.select.setAttribute('aria-pressed', String(selected));
+      entry.shownTitle = prompt.title;
+      entry.pinned = prompt.pinned;
+      entry.categoryName = categoryName;
+      entry.selected = selected;
+    }
+
+    function rowsToKeep(rows, positions) {
+      const retained = rows.filter((row) => positions.has(row));
+      if (retained.every((row, index) => positions.get(row) === index)) return positions;
+
+      // Keep the longest sequence in its old relative order to minimize moved rows.
+      const ends = [];
+      const predecessors = new Map();
+      for (const row of retained) {
+        const position = positions.get(row);
+        let left = 0;
+        let right = ends.length;
+        while (left < right) {
+          const middle = Math.floor((left + right) / 2);
+          if (positions.get(ends[middle]) < position) left = middle + 1;
+          else right = middle;
+        }
+        if (left > 0) predecessors.set(row, ends[left - 1]);
+        ends[left] = row;
+      }
+      const stable = new Set();
+      for (let row = ends[ends.length - 1]; row; row = predecessors.get(row)) stable.add(row);
+      return stable;
+    }
+
+    function reconcilePromptRows(rows) {
+      const desired = new Set(rows);
+      const positions = new Map();
+      for (const row of Array.from(promptList.children)) {
+        if (desired.has(row)) positions.set(row, positions.size);
+        else row.remove();
+      }
+      const stable = rowsToKeep(rows, positions);
+      let anchor = null;
+      for (let index = rows.length - 1; index >= 0; index--) {
+        const row = rows[index];
+        if (!stable.has(row)) promptList.insertBefore(row, anchor);
+        anchor = row;
+      }
+    }
+
+    function renderList(focusId, focusClass = 'prompt-select') {
+      const results = matches();
+      const categoryNames = new Map(library.categories.map(({ id, name }) => [id, name]));
+      let focusTarget;
+      const rows = results.map((prompt) => {
+        let entry = promptRows.get(prompt.id);
+        if (!entry) {
+          entry = createPromptRow(prompt.id);
+          promptRows.set(prompt.id, entry);
+        }
+        const categoryName = categoryNames.get(prompt.categoryId) ?? '未分類';
+        updatePromptRow(entry, prompt, categoryName, editor?.id === prompt.id);
+        if (prompt.id === focusId) focusTarget = focusClass === 'pin-button' ? entry.pin : entry.select;
+        return entry.row;
+      });
+      const active = document.activeElement;
+      reconcilePromptRows(rows);
+      const count = `${results.length}件`;
+      const countNode = byId('prompt-count');
+      if (countNode.textContent !== count) countNode.textContent = count;
+      const empty = byId('list-empty');
+      const emptyText = library.prompts.length ? '条件に一致するプロンプトがありません。' : '「新規登録」からプロンプトを追加できます。';
+      const emptyMessage = results.length ? '' : emptyText;
+      if (empty.textContent !== emptyMessage) message(empty, emptyMessage);
+      if (focusTarget) focusTarget.focus();
+      else if (document.activeElement !== active && promptList.contains(active)) active.focus({ preventScroll: true });
+    }
+
+    promptList.addEventListener('click', async (event) => {
+      const control = event.target instanceof Element ? event.target.closest('button') : null;
+      const row = control?.closest('.prompt-row');
+      if (row?.parentElement !== promptList) return;
+      const id = row.dataset.promptId;
+      const prompt = promptIndex.byId.get(id);
+      if (!prompt) return;
+      if (control.classList.contains('row-copy')) {
+        copyText(prompt.body);
+        return;
+      }
+      if (control.classList.contains('pin-button')) {
+        const prompts = library.prompts.map((item) => item.id === id ? { ...item, pinned: !item.pinned } : item);
+        await saveLibrary({ ...library, prompts }, { onSaved: () => {
+          renderList(id, 'pin-button');
+          feedback(prompt.pinned ? '固定を解除しました' : '一覧の上に固定しました');
+        } });
+        return;
+      }
+      if (editor?.id === id || !await confirmDiscard()) return;
+      const current = promptIndex.byId.get(id);
+      if (!current || row.parentElement !== promptList) return;
+      showEditor(current);
+      renderList(id);
+    });
+
+    function fillCategorySelect(selectedId) {
+      const options = [new Option('未分類', '')];
+      for (const category of library.categories) options.push(new Option(category.name, category.id));
+      promptCategory.replaceChildren(...options);
+      promptCategory.value = options.some((option) => option.value === selectedId) ? selectedId : '';
+    }
+
+    function editorFields() {
+      return {
+        title: promptTitle.value.trim(),
+        body: promptBody.value,
+        categoryId: promptCategory.value || null,
+        memo: promptMemo.value,
+      };
+    }
+
+    function editorIsDirty() {
+      return editor !== null && JSON.stringify(editorFields()) !== JSON.stringify(editor.baseline);
+    }
+
+    function updateSendButton() {
+      sendWorkspace.disabled = promptForm.hidden || !hasText(promptBody.value);
+    }
+
+    function showEditor(prompt, categoryId = null, focus = false) {
+      promptTitle.value = prompt?.title ?? '';
+      promptBody.value = prompt?.body ?? '';
+      fillCategorySelect(prompt?.categoryId ?? categoryId);
+      promptMemo.value = prompt?.memo ?? '';
+      editor = { id: prompt?.id ?? null, baseline: editorFields() };
+      promptForm.hidden = false;
+      byId('detail-empty').hidden = true;
+      deletePrompt.hidden = !prompt;
+      message(formAlert);
+      updateSendButton();
+      if (focus) promptTitle.focus();
+    }
+
+    function showFirstMatch() {
+      const first = matches()[0];
+      if (first) {
+        showEditor(first);
+      } else {
+        editor = null;
+        promptForm.hidden = true;
+        byId('detail-empty').hidden = false;
+        updateSendButton();
+      }
+    }
+
+    function ask(title, text, action) {
+      if (confirmation.open) return Promise.resolve(false);
+      byId('confirm-title').textContent = title;
+      byId('confirm-message').textContent = text;
+      byId('confirm-accept').textContent = action;
+      confirmation.returnValue = '';
+      return new Promise((resolve) => {
+        confirmation.addEventListener('close', () => resolve(confirmation.returnValue === 'confirm'), { once: true });
+        confirmation.showModal();
+        byId('confirm-cancel').focus();
+      });
+    }
+
+    async function confirmDiscard() {
+      if (!editorIsDirty()) return true;
+      return ask('編集中の内容があります', '編集を破棄して別のプロンプトを開きますか？', '破棄する');
+    }
+
+    byId('new-prompt').addEventListener('click', async () => {
+      if (!await confirmDiscard()) return;
+      const initialCategory = library.categories.find(({ id }) => id === filter)?.id ?? null;
+      showEditor(null, initialCategory, true);
+      renderList();
+    });
+
+    promptForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const fields = editorFields();
+      if (!fields.title || !hasText(fields.body)) {
+        message(formAlert, 'タイトルと本文を入力してください。');
+        (fields.title ? promptBody : promptTitle).focus();
+        return;
+      }
+
+      const existing = library.prompts.find(({ id }) => id === editor.id);
+      const prompt = {
+        id: existing?.id ?? newId('prompt'),
+        ...fields,
+        pinned: existing?.pinned ?? false,
+        updatedAt: Date.now(),
+      };
+      const prompts = existing ? library.prompts.map((item) => item.id === prompt.id ? prompt : item) : [...library.prompts, prompt];
+      await saveLibrary({ ...library, prompts }, { errorTarget: formAlert, onSaved: () => {
+        showEditor(prompt);
+        if (filter !== 'all' && filter !== (prompt.categoryId ?? 'uncategorized')) {
+          filter = prompt.categoryId ?? 'uncategorized';
+          renderTabs();
+        }
+        renderList();
+        feedback('プロンプトを保存しました');
+      } });
+    });
+
+    promptForm.addEventListener('input', () => {
+      editorRevision++;
+      message(formAlert);
+    });
+    promptBody.addEventListener('input', updateSendButton);
+    search.addEventListener('input', () => renderList());
+
+    deletePrompt.addEventListener('click', async () => {
+      const prompt = library.prompts.find(({ id }) => id === editor?.id);
+      const state = captureSaveState();
+      if (!prompt || !await ask('プロンプトを削除', `「${prompt.title}」を削除しますか？`, '削除する')) return;
+      const prompts = library.prompts.filter(({ id }) => id !== prompt.id);
+      await saveLibrary({ ...library, prompts }, { errorTarget: formAlert, state, onSaved: () => {
+        showFirstMatch();
+        renderList();
+        feedback('プロンプトを削除しました');
+      } });
+    });
+
+    function resetCategoryForm() {
+      categoryToEdit = null;
+      categoryForm.reset();
+      byId('category-submit').textContent = '追加';
+      byId('category-cancel-edit').hidden = true;
+      message(categoryAlert);
+    }
+
+    function renderCategories() {
+      categoryList.replaceChildren(...library.categories.map((category) => {
+        const row = element('li', '', 'category-row');
+        const rename = button('改名', '', () => {
+          categoryToEdit = category.id;
+          categoryName.value = category.name;
+          byId('category-submit').textContent = '保存';
+          byId('category-cancel-edit').hidden = false;
+          message(categoryAlert);
+          categoryName.focus();
+          categoryName.select();
+        });
+        const remove = button('削除', '', () => removeCategory(category));
+        rename.setAttribute('aria-label', `「${category.name}」を改名`);
+        remove.setAttribute('aria-label', `「${category.name}」を削除`);
+        row.append(element('span', category.name), rename, remove);
+        return row;
+      }));
+    }
+
+    function refreshCategories() {
+      const selection = promptCategory.value;
+      fillCategorySelect(selection);
+      if (editor?.baseline.categoryId && !library.categories.some(({ id }) => id === editor.baseline.categoryId)) {
+        editor.baseline.categoryId = null;
+      }
+      renderTabs();
+      renderList();
+      renderCategories();
+    }
+
+    async function removeCategory(category) {
+      const count = library.prompts.filter(({ categoryId }) => categoryId === category.id).length;
+      const effect = count ? ` 分類されている${count}件は「未分類」に移ります。` : '';
+      const state = captureSaveState();
+      if (!await ask('用途を削除', `「${category.name}」を削除しますか？${effect}`, '削除する')) return;
+      const categories = library.categories.filter(({ id }) => id !== category.id);
+      const prompts = library.prompts.map((prompt) => prompt.categoryId === category.id ? { ...prompt, categoryId: null } : prompt);
+      await saveLibrary({ ...library, categories, prompts }, { errorTarget: categoryAlert, state, onSaved: () => {
+        if (filter === category.id) filter = 'uncategorized';
+        if (categoryToEdit === category.id) resetCategoryForm();
+        refreshCategories();
+        categoryName.focus();
+        feedback('用途を削除しました');
+      } });
+    }
+
+    byId('manage-categories').addEventListener('click', () => {
+      resetCategoryForm();
+      renderCategories();
+      categoryDialog.showModal();
+      categoryName.focus();
+    });
+    byId('close-categories').addEventListener('click', () => categoryDialog.close());
+    byId('category-cancel-edit').addEventListener('click', () => {
+      resetCategoryForm();
+      categoryName.focus();
+    });
+    categoryName.addEventListener('input', () => message(categoryAlert));
+    categoryForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const name = categoryName.value.trim();
+      const key = normalize(name);
+      if (!name) {
+        message(categoryAlert, '用途名を入力してください。');
+        return;
+      }
+      if (isReservedCategoryName(key) || library.categories.some((category) =>
+        category.id !== categoryToEdit && normalize(category.name) === key)) {
+        message(categoryAlert, 'この用途名はすでに使われています。');
+        return;
+      }
+      const editing = categoryToEdit !== null;
+      const categories = editing
+        ? library.categories.map((category) => category.id === categoryToEdit ? { ...category, name } : category)
+        : [...library.categories, { id: newId('category'), name }];
+      await saveLibrary({ ...library, categories }, { errorTarget: categoryAlert, onSaved: () => {
+        resetCategoryForm();
+        refreshCategories();
+        categoryName.focus();
+        feedback(editing ? '用途名を変更しました' : '用途を追加しました');
+      } });
+    });
+
+    function selectedWorkspaceBlock() {
+      const [start, end] = workspaceRange;
+      return workspaceBlocks.find((block) => block.start <= start && start < block.end && end <= block.end);
+    }
+
+    function rememberWorkspaceRange() {
+      workspaceRange = [workspace.selectionStart, workspace.selectionEnd];
+      workspaceCopy.disabled = workspace.value.length === 0;
+      removeWorkspace.disabled = !selectedWorkspaceBlock();
+    }
+
+    function workspaceEdit(before, after, selection) {
+      if (selection) {
+        let [start, end] = selection;
+        const delta = after.length - before.length;
+        if (start === end && delta < 0) {
+          start = Math.min(start, workspace.selectionStart);
+          end = start - delta;
+        }
+        const length = end - start + delta;
+        if (length >= 0 && end <= before.length && before.slice(0, start) === after.slice(0, start) &&
+            before.slice(end) === after.slice(start + length)) {
+          return { start, end, length };
+        }
+      }
+
+      // Some browser edits, such as autocorrect, replace text outside the saved selection.
+      let start = 0;
+      const shared = Math.min(before.length, after.length);
+      while (start < shared && before[start] === after[start]) start++;
+      let end = before.length;
+      let afterEnd = after.length;
+      while (end > start && afterEnd > start && before[end - 1] === after[afterEnd - 1]) {
+        end--;
+        afterEnd--;
+      }
+      return { start, end, length: afterEnd - start };
+    }
+
+    function editWorkspaceBlocks(blocks, { start, end, length }, insertedId = null) {
+      const delta = length - (end - start);
+      const inside = blocks.find((block) => start < end
+        ? block.start <= start && end <= block.end
+        : block.start < start && start < block.end);
+      const id = insertedId ?? inside?.id;
+      const parts = [];
+      for (const block of blocks) {
+        if (block.start < start) parts.push({ ...block, end: Math.min(block.end, start) });
+        if (block.end > end) parts.push({ ...block, start: Math.max(block.start, end) + delta, end: block.end + delta });
+      }
+      if (length > 0 && id !== undefined) parts.push({ id, start, end: start + length });
+      parts.sort((a, b) => a.start - b.start);
+
+      const merged = [];
+      for (const part of parts) {
+        const last = merged[merged.length - 1];
+        if (last?.id === part.id && last.end === part.start) last.end = part.end;
+        else merged.push(part);
+      }
+      return merged;
+    }
+
+    function syncWorkspaceMarks() {
+      const baseline = workspaceComposition ?? { value: markedWorkspaceValue, blocks: workspaceBlocks, selection: workspaceSelection };
+      const value = workspace.value;
+      if (value === markedWorkspaceValue && !workspaceComposition) return;
+      workspaceBlocks = value === baseline.value ? baseline.blocks
+        : editWorkspaceBlocks(baseline.blocks, workspaceEdit(baseline.value, value, baseline.selection));
+      markedWorkspaceValue = value;
+      scheduleWorkspaceMarks();
+    }
+
+    function visibleWorkspaceRows({ height, lineHeight }) {
+      const top = Math.max(0, workspace.scrollTop);
+      return [Math.floor(top / lineHeight), Math.ceil((top + height) / lineHeight)];
+    }
+
+    function requestWorkspacePaint() {
+      if (!workspacePaint) workspacePaint = requestAnimationFrame(paintWorkspaceMarks);
+    }
+
+    function scrollWorkspaceMarks() {
+      workspaceHighlightContent.style.transform = `translate(${-workspace.scrollLeft}px, ${-workspace.scrollTop}px)`;
+      if (!workspacePaintLayout) return;
+      const [first, last] = visibleWorkspaceRows(workspacePaintLayout);
+      if (first < workspacePaintLayout.first || last > workspacePaintLayout.last) requestWorkspacePaint();
+    }
+
+    function scheduleWorkspaceMarks() {
+      workspacePaintLayout = null;
+      requestWorkspacePaint();
+    }
+
+    function measureWorkspaceMarks(value) {
+      const style = getComputedStyle(workspace);
+      const leftPadding = parseFloat(style.paddingLeft);
+      const topPadding = parseFloat(style.paddingTop);
+      const width = workspace.clientWidth - leftPadding - parseFloat(style.paddingRight);
+      const height = workspace.clientHeight - topPadding - parseFloat(style.paddingBottom);
+      workspaceHighlights.style.cssText = `left:${workspace.clientLeft + leftPadding}px;top:${workspace.clientTop + topPadding}px;width:${width}px;height:${height}px`;
+      workspaceMeasure.textContent = value + '\u200b';
+      return { width, height, lineHeight: parseFloat(style.lineHeight) };
+    }
+
+    function workspaceRow(rect, origin, lineHeight) {
+      return Math.max(0, Math.floor((rect.top + rect.height / 2 - origin.top) / lineHeight));
+    }
+
+    function workspaceOffsetAtRow(row, range, origin, lineHeight, length) {
+      if (row === 0) return 0;
+      if (row * lineHeight >= origin.height) return length;
+      const text = workspaceMeasure.firstChild;
+      let low = 0;
+      let high = length;
+      while (low < high) {
+        const middle = low + Math.floor((high - low) / 2);
+        range.setStart(text, middle);
+        range.setEnd(text, middle + 1);
+        const rect = range.getClientRects().item(0);
+        // A missing glyph rectangle must not make any text disappear on this engine.
+        if (!rect || !rect.height) return null;
+        if (workspaceRow(rect, origin, lineHeight) < row) low = middle + 1;
+        else high = middle;
+      }
+      return low;
+    }
+
+    function paintWorkspaceMarks() {
+      workspacePaint = 0;
+      workspaceHighlights.hidden = workspaceBlocks.length === 0;
+      if (workspaceHighlights.hidden) {
+        workspaceStripes.replaceChildren();
+        workspaceMeasure.textContent = '';
+        return;
+      }
+
+      const value = workspace.value;
+      if (!workspacePaintLayout) workspacePaintLayout = measureWorkspaceMarks(value);
+      const layout = workspacePaintLayout;
+      const { width, lineHeight } = layout;
+      const [visibleFirst, visibleLast] = visibleWorkspaceRows(layout);
+      const overscan = 4;
+      layout.first = Math.max(0, visibleFirst - overscan);
+      layout.last = visibleLast + overscan;
+      const origin = workspaceMeasure.getBoundingClientRect();
+      const range = document.createRange();
+      const windowStart = workspaceOffsetAtRow(layout.first, range, origin, lineHeight, value.length) ?? 0;
+      const windowEnd = workspaceOffsetAtRow(layout.last, range, origin, lineHeight, value.length) ?? value.length;
+      const stripes = document.createDocumentFragment();
+      const text = workspaceMeasure.firstChild;
+
+      for (let index = 0; index < workspaceBlocks.length; index++) {
+        const { start, end } = workspaceBlocks[index];
+        if (end <= windowStart) continue;
+        if (start >= windowEnd) break;
+        const rangeStart = Math.max(start, windowStart);
+        const rangeEnd = Math.min(end, windowEnd);
+        range.setStart(text, rangeStart);
+        range.setEnd(text, rangeEnd);
+        const lines = new Map();
+        let first = Infinity;
+        let last = -1;
+        for (const rect of Array.from(range.getClientRects())) {
+          const line = workspaceRow(rect, origin, lineHeight);
+          first = Math.min(first, line);
+          last = Math.max(last, line);
+          if (line < layout.first || line >= layout.last) continue;
+          const left = rect.left - origin.left;
+          const right = rect.right - origin.left;
+          const previous = lines.get(line);
+          lines.set(line, previous
+            ? { left: Math.min(previous.left, left), right: Math.max(previous.right, right) }
+            : { left, right });
+        }
+        for (const [line, bounds] of lines) {
+          // A viewport boundary inside a block is already part of a complete colored row.
+          const left = line > first || rangeStart > start || start === 0 || value[start - 1] === '\n'
+            ? 0 : Math.max(0, bounds.left);
+          const right = line < last || rangeEnd < end || end === value.length || value[end - 1] === '\n' || value[end] === '\n'
+            ? width : Math.min(width, bounds.right);
+          const stripe = element('span', '', 'workspace-stripe');
+          stripe.dataset.tone = index % 2;
+          stripe.style.cssText = `left:${left}px;top:${line * lineHeight}px;width:${Math.max(0, right - left)}px;height:${lineHeight}px`;
+          stripes.append(stripe);
+        }
+      }
+      workspaceStripes.replaceChildren(stripes);
+      scrollWorkspaceMarks();
+    }
+
+    workspace.addEventListener('beforeinput', (event) => {
+      workspaceSelection = event.inputType.startsWith('history') ? null : [workspace.selectionStart, workspace.selectionEnd];
+    });
+    workspace.addEventListener('compositionstart', () => {
+      workspaceComposition = {
+        value: workspace.value,
+        blocks: workspaceBlocks,
+        selection: [workspace.selectionStart, workspace.selectionEnd],
+      };
+    });
+    workspace.addEventListener('compositionend', () => {
+      syncWorkspaceMarks();
+      workspaceComposition = null;
+      rememberWorkspaceRange();
+    });
+    workspace.addEventListener('input', () => {
+      syncWorkspaceMarks();
+      workspaceSelection = null;
+      rememberWorkspaceRange();
+    });
+    for (const event of ['select', 'selectionchange', 'keyup', 'click', 'blur']) {
+      workspace.addEventListener(event, rememberWorkspaceRange);
+    }
+    workspace.addEventListener('scroll', scrollWorkspaceMarks, { passive: true });
+    new ResizeObserver(scheduleWorkspaceMarks).observe(workspace);
+    workspaceCopy.addEventListener('click', () => copyText(workspace.value));
+    sendWorkspace.addEventListener('click', () => {
+      syncWorkspaceMarks();
+      const [start, end] = workspaceRange;
+      const body = promptBody.value;
+      const text = body.endsWith('\n') ? body : `${body}\n`;
+      workspace.setRangeText(text, start, end, 'end');
+      workspaceBlocks = editWorkspaceBlocks(workspaceBlocks, { start, end, length: text.length }, ++nextWorkspaceBlockId);
+      markedWorkspaceValue = workspace.value;
+      scheduleWorkspaceMarks();
+      workspace.focus();
+      rememberWorkspaceRange();
+      feedback('作業欄に挿入しました');
+    });
+    removeWorkspace.addEventListener('click', () => {
+      syncWorkspaceMarks();
+      const block = selectedWorkspaceBlock();
+      if (!block) return;
+      const { start, end } = block;
+      workspace.setRangeText('', start, end, 'start');
+      workspaceBlocks = editWorkspaceBlocks(workspaceBlocks, { start, end, length: 0 });
+      markedWorkspaceValue = workspace.value;
+      scheduleWorkspaceMarks();
+      workspace.focus();
+      workspace.setSelectionRange(start, start);
+      rememberWorkspaceRange();
+      feedback('作業欄からプロンプトの塊を削除しました');
+    });
+
+    function copyWithSelection(text) {
+      const previous = document.activeElement;
+      const field = element('textarea');
+      field.value = text;
+      field.readOnly = true;
+      field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+      document.body.append(field);
+      field.focus({ preventScroll: true });
+      field.select();
+      try {
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        field.remove();
+        previous?.focus({ preventScroll: true });
+      }
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback('クリップボードにコピーしました');
+        return;
+      } catch {
+        if (copyWithSelection(text)) {
+          feedback('クリップボードにコピーしました');
+          return;
+        }
+      }
+      const dialog = byId('copy-dialog');
+      const field = byId('copy-text');
+      field.value = text;
+      dialog.showModal();
+      field.focus();
+      field.select();
+    }
+
+    byId('export-backup').addEventListener('click', () => {
+      try {
+        if (localStorage.getItem(STORAGE_KEY) !== storedSnapshot) {
+          message(appAlert, '保存データが更新されています。このHTMLを開き直してからバックアップを書き出してください。');
+          return;
+        }
+      } catch {
+        message(appAlert, '保存データの最新版を確認できませんでした。ブラウザの保存設定を確認してから、もう一度お試しください。');
+        return;
+      }
+      if (recoveryRequired) {
+        message(appAlert, '保存データを読み込めないため、バックアップを作成できません。');
+        return;
+      }
+      const blob = new Blob([JSON.stringify(library) + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = element('a');
+      link.href = url;
+      const date = new Date();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      link.download = `promptcashier-${date.getFullYear()}-${month}-${day}.json`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+      feedback('バックアップを書き出しました');
+    });
+
+    byId('import-backup').addEventListener('click', () => backupInput.click());
+    backupInput.addEventListener('change', async () => {
+      const file = backupInput.files[0];
+      backupInput.value = '';
+      if (!file) return;
+      if (file.size > RESTORE_LIMITS.bytes) {
+        message(appAlert, 'バックアップのファイルサイズが復元の上限（16 MiB）を超えています。');
+        return;
+      }
+      let restored;
+      try {
+        restored = parseLibrary(await file.text(), true);
+      } catch (error) {
+        message(appAlert, error instanceof RestoreLimitError
+          ? error.message
+          : 'バックアップを読み込めませんでした。PromptCashierで書き出したJSONファイルを選んでください。');
+        return;
+      }
+      const current = recoveryRequired ? '読み込み不可' : `${library.prompts.length}件`;
+      const editorWarning = editorIsDirty() ? ' 編集中の内容も破棄されます。' : '';
+      const detail = `現在のプロンプトは${current}、バックアップは${restored.prompts.length}件です。一覧全体を置き換えますか？${editorWarning}`;
+      const state = captureSaveState();
+      if (!await ask('バックアップを復元', detail, '復元する')) return;
+      await saveLibrary(restored, { recovering: true, state, onSaved: () => {
+        filter = 'all';
+        search.value = '';
+        showFirstMatch();
+        renderTabs();
+        renderList();
+        feedback('バックアップを復元しました');
+      } });
+    });
+
+    window.addEventListener('storage', (event) => {
+      if ((event.key === STORAGE_KEY || event.key === null) && event.newValue !== storedSnapshot) {
+        message(appAlert, '別のタブで保存データが変わりました。最新の一覧を見るには、このHTMLを開き直してください。');
+      }
+    });
+    window.addEventListener('beforeunload', (event) => {
+      if (editorIsDirty()) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    });
+
+    byId('official-site-destination').textContent = new URL(OFFICIAL_SITE_URL).hostname;
+    byId('official-site-trigger').addEventListener('click', () => officialSiteDialog.showModal());
+    byId('official-site-confirm').addEventListener('click', () => window.open(OFFICIAL_SITE_URL, '_blank', 'noopener,noreferrer'));
+
+    loadLibrary();
+    showFirstMatch();
+    renderTabs();
+    renderList();
+    rememberWorkspaceRange();
+  })();
+  </script>
+</body>
+</html>
