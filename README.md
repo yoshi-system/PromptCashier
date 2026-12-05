@@ -4,7 +4,11 @@
 
 ## 起動
 
-[リリースページ](https://github.com/ShogoNeer/PromptCashier/releases/latest)から `PromptC.html` をダウンロードし、ブラウザの通常ウインドウで開きます。macOSでFinder用アイコン付きの配布ファイルを使う場合は、`PromptC-macOS.zip` を標準のアーカイブユーティリティで展開してから、同梱の `PromptC.html` を開きます。
+配布ファイルはリリースページからダウンロードできます。[PromptCashier v1.0.0](https://github.com/ShogoNeer/PromptCashier/releases/tag/v1.0.0)
+
+- 単体版は `PromptC.html` をブラウザの通常ウインドウで開きます。
+- Windows x64で専用アイコンを使う場合は、`Windows版_PromptC_アイコンあり.exe` と `PromptC.html` を同じフォルダーに保存し、EXEを開きます。起動ファイルは未署名です。
+- macOSでFinder用アイコンを使う場合は、`Mac版_PromptC_アイコンあり.zip` を標準のアーカイブユーティリティで展開し、同梱の `PromptC.html` を開きます。
 
 ## 使い方
 
