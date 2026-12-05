@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PromptCashier</title>
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      color: #192938;
+      background: #f1f4f6;
+      font-size: 14px;
+      line-height: 1.55;
+      --paper: #fff;
+      --ink: #192938;
+      --muted: #566779;
+      --line: #dce4e9;
+      --control-line: #c8d4dc;
+      --soft: #f5f8fa;
+      --accent: #235749;
+      --accent-hover: #194437;
+      --accent-soft: #e8f3ef;
+      --danger: #a43636;
+      --danger-soft: #fff2f0;
+      --shadow: 0 12px 34px -27px #1f384a, 0 2px 4px #314d5808;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { min-width: 0; min-height: 100vh; margin: 0; }
+    h1, h2, p { margin: 0; }
+    button, input, textarea, select { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; opacity: .55; }
+    button, input, textarea, select {
+      -webkit-tap-highlight-color: transparent;
+    }
+    :focus-visible {
+      outline: 2px solid #2d806a;
+      outline-offset: 3px;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .app-header {
+      background: #fafcfc;
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner,
+    .app-frame {
+      width: min(100% - 56px, 1600px);
+      margin-inline: auto;
+    }
+    .header-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .brand-mark {
+      position: relative;
+      flex: 0 0 31px;
+      height: 31px;
+      border-radius: 9px;
+      background: var(--accent);
+    }
+    .brand-mark::before,
+    .brand-mark::after {
+      position: absolute;
+      width: 12px;
+      height: 15px;
+      border: 1px solid #e1f3ed;
+      border-radius: 2px;
+      content: "";
+    }
+    .brand-mark::before { inset: 7px auto auto 8px; }
+    .brand-mark::after { inset: 10px auto auto 11px; background: var(--accent); }
+    .brand h1 {
+      font-size: 21px;
+      font-weight: 720;
+      letter-spacing: -.045em;
+    }
+    .backup-controls,
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .button:hover:not(:disabled),
+    .row-copy:hover:not(:disabled),
+    .pin-button:hover:not(:disabled) { background: var(--soft); }
+    .button-line {
+      border-color: var(--control-line);
+      background: var(--paper);
+    }
+    .button-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .button-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .button-send {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+    .button-send:hover:not(:disabled) { background: #d6ebe3; }
+    .button-danger { color: var(--danger); }
+    .button-danger:hover:not(:disabled) { background: var(--danger-soft); }
+
+    .app-frame { padding-block: 24px 28px; }
+    .app-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, .98fr) minmax(0, 1.95fr);
+      gap: 16px;
+      height: calc(100vh - 117px);
+      height: calc(100dvh - 117px);
+      min-height: 630px;
+    }
+    .workspace-panel,
+    .library-panel {
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .workspace-panel,
+    .library-panel,
+    .list-panel,
+    .detail-panel,
+    .editor-form {
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      min-height: 64px;
+      padding: 12px 18px;
+    }
+    .panel-header h2,
+    .dialog-header h2 {
+      font-size: 16px;
+      font-weight: 730;
+      letter-spacing: -.025em;
+    }
+    .workspace-panel .panel-header { padding-inline: 20px; }
+    .workspace-editor {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      gap: 11px;
+      padding: 0 20px 17px;
+    }
+    .workspace-editor textarea {
+      flex: 1;
+      min-height: 15rem;
+      resize: none;
+      background: #f7f9fa;
+    }
+    .workspace-note {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .library-bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 64px;
+      padding: 10px 14px 10px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .category-tabs {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      min-width: 0;
+      gap: 5px;
+      overflow: auto;
+      padding: 4px;
+      scrollbar-width: thin;
+    }
+    .filter-button {
+      min-height: 32px;
+      max-width: 15rem;
+      flex: 0 0 auto;
+      overflow: hidden;
+      padding: 4px 11px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .filter-button:hover { background: var(--soft); color: var(--ink); }
+    .filter-button[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+    .library-grid {
+      display: grid;
+      flex: 1;
+      grid-template-columns: minmax(237px, .77fr) minmax(0, 1.23fr);
+      min-height: 0;
+    }
+    .list-panel {
+      min-height: 0;
+      min-width: 0;
+      border-right: 1px solid var(--line);
+      background: #fafbfc;
+      border-bottom-left-radius: 13px;
+    }
+    .list-panel .panel-header { padding-inline: 15px; }
+    .list-search { padding: 0 15px 11px; }
+    .search-field > #search { padding-left: 32px; }
+    .search-field { position: relative; }
+    .search-field::before {
+      position: absolute;
+      inset: 12px auto auto 12px;
+      width: 10px;
+      height: 10px;
+      border: 1.6px solid var(--muted);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .search-field::after {
+      position: absolute;
+      inset: 21px auto auto 20px;
+      width: 5px;
+      height: 1.5px;
+      transform: rotate(45deg);
+      transform-origin: left;
+      background: var(--muted);
+      content: "";
+      pointer-events: none;
+    }
+    .prompt-count {
+      min-height: 30px;
+      padding: 0 16px 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .results {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      padding: 0 10px 10px;
+      scrollbar-width: thin;
+    }
+    .prompt-list,
+    .category-list {
+      display: grid;
+      gap: 5px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .prompt-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 5px 3px 0;
+      border: 1px solid transparent;
+      border-radius: 8px;
+    }
+    .prompt-row:focus-within,
+    .prompt-row:hover { background: var(--paper); border-color: var(--line); }
+    .prompt-row:has(.prompt-select[aria-pressed="true"]) {
+      border-color: #b9d8cb;
+      background: #eaf4f0;
+    }
+    .prompt-select,
+    .row-copy,
+    .pin-button {
+      min-height: 32px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+    }
+    .prompt-select {
+      display: grid;
+      min-width: 0;
+      gap: 2px;
+      padding: 5px 4px 5px 9px;
+      text-align: left;
+    }
+    .prompt-row-title,
+    .prompt-row-meta {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .prompt-row-title { font-weight: 650; }
+    .prompt-row-meta { color: var(--muted); font-size: 11px; }
+    .row-copy {
+      padding: 4px 7px;
+      color: var(--accent-hover);
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .pin-button {
+      min-width: 29px;
+      padding: 2px 4px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .pin-button[aria-pressed="true"] { color: #8f580d; }
+    .list-empty {
+      margin: 7px 5px;
+      padding: 13px 11px;
+      border: 1px dashed var(--control-line);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-panel {
+      min-height: 0;
+      min-width: 0;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    .detail-empty {
+      display: grid;
+      flex: 1;
+      place-items: center;
+      min-height: 220px;
+      padding: 28px;
+      text-align: center;
+    }
+    .empty-mark {
+      position: relative;
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 13px;
+      border: 1px solid #cadfd6;
+      border-radius: 13px;
+      background: var(--accent-soft);
+    }
+    .empty-mark::before {
+      position: absolute;
+      inset: 10px auto auto 14px;
+      width: 16px;
+      height: 22px;
+      border: 1.5px solid #437766;
+      border-radius: 3px;
+      content: "";
+    }
+    .empty-mark::after {
+      position: absolute;
+      inset: 17px auto auto 18px;
+      width: 8px;
+      height: 1.5px;
+      background: #437766;
+      box-shadow: 0 5px #437766;
+      content: "";
+    }
+    .detail-empty h2 { font-size: 15px; font-weight: 700; }
+    .detail-empty p { margin-top: 6px; color: var(--muted); font-size: 13px; }
+    .editor-form {
+      flex: 1;
+      min-height: min-content;
+    }
+    .editor-fields {
+      display: grid;
+      flex: 1;
+      grid-template-rows: auto minmax(165px, 1fr) auto auto;
+      gap: 12px;
+      padding: 0 18px 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 5px;
+    }
+    .field > label {
+      color: #364b5d;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    input:not([type="file"]),
+    select,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--control-line);
+      border-radius: 7px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    input:not([type="file"]), select { min-height: 39px; }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+    textarea { display: block; resize: vertical; }
+    .text-editor {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Hiragino Sans", monospace;
+      font-size: 14px;
+      line-height: 1.65;
+      tab-size: 4;
+    }
+    .field .text-editor { flex: 1; min-height: 138px; padding: 9px 11px; }
+    .editor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+    }
+    .editor-footer .button-danger { margin-right: auto; }
+    .editor-footer .button-primary { min-width: 76px; }
+
+    .alert {
+      padding: 8px 11px;
+      border: 1px solid #efcbc6;
+      border-radius: 7px;
+      background: var(--danger-soft);
+      color: #8e2b2b;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .app-alert { margin-bottom: 12px; }
+    .form-alert { margin: 0 18px 11px; }
+    .toast {
+      position: fixed;
+      z-index: 1;
+      inset: auto auto 22px 50%;
+      max-width: min(420px, calc(100% - 48px));
+      padding: 10px 15px;
+      border-radius: 9px;
+      background: #213a32;
+      box-shadow: 0 3px 20px #213a3238;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    dialog {
+      width: min(460px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      box-shadow: 0 18px 60px #152b3f36;
+      color: var(--ink);
+    }
+    dialog::backdrop { background: #162a37a3; }
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .dialog-message { color: var(--muted); overflow-wrap: anywhere; }
+    .category-form-row {
+      display: flex;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .category-form-row .field { flex: 1 1 140px; }
+    .category-form-row button { min-height: 39px; }
+    .category-alert { margin-top: 10px; }
+    .category-list { margin-top: 14px; }
+    .category-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 0;
+      border-top: 1px solid var(--line);
+    }
+    .category-row > span { overflow-wrap: anywhere; }
+    .category-row button {
+      min-height: 33px;
+      padding: 4px 8px;
+      border: 1px solid var(--control-line);
+      border-radius: 6px;
+      background: var(--paper);
+      font-size: 12px;
+    }
+    .category-row button:hover { background: var(--soft); }
+    #copy-text { min-height: 126px; margin-top: 10px; }
+    kbd {
+      padding: 1px 4px;
+      border: 1px solid var(--control-line);
+      border-radius: 4px;
+      background: var(--soft);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    @media (max-width: 1100px) {
+      .header-inner, .app-frame { width: calc(100% - 36px); }
+      .app-layout { gap: 12px; }
+      .panel-header, .workspace-panel .panel-header { padding-inline: 14px; }
+      .workspace-editor { padding-inline: 14px; }
+    }
+    @media (max-width: 900px) {
+      .app-layout {
+        height: auto;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .workspace-editor textarea { min-height: 12rem; resize: vertical; }
+      .library-grid { min-height: 550px; }
+      .results { max-height: 520px; }
+    }
+    @media (max-width: 610px) {
+      .header-inner, .app-frame { width: calc(100% - 24px); }
+      .header-inner { flex-wrap: wrap; padding-block: 9px; }
+      .brand h1 { font-size: 18px; }
+      .app-frame { padding-block: 12px 18px; }
+      .library-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .list-panel {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+      }
+      .results { max-height: 285px; }
+      .detail-panel { min-height: 230px; }
+      .editor-fields { padding-inline: 14px; }
+      .library-bar { padding-inline: 8px; }
+      .editor-footer { padding-inline: 14px; }
+      .header-inner { gap: 6px 12px; }
+      .backup-controls { gap: 4px; }
+      .backup-controls .button { padding-inline: 8px; font-size: 12px; }
+      .toast { bottom: 12px; max-width: calc(100% - 24px); }
+    }
+    @media (forced-colors: active) {
+      .filter-button[aria-pressed="true"],
+      .prompt-select[aria-pressed="true"],
+      .pin-button[aria-pressed="true"] {
+        outline: 1px solid Highlight;
+        outline-offset: -1px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>PromptCashier</h1>
+      </div>
+      <div class="backup-controls" role="group" aria-label="バックアップ">
+        <button id="export-backup" class="button" type="button">バックアップを書き出す</button>
+        <button id="import-backup" class="button button-line" type="button">復元</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-frame">
+    <p id="app-alert" class="app-alert alert" role="alert" hidden></p>
+    <div class="app-layout">
+      <section class="workspace-panel" aria-labelledby="workspace-heading">
+        <div class="panel-header">
+          <h2 id="workspace-heading">作業欄</h2>
+          <button id="workspace-copy" class="button button-line" type="button" disabled>全文コピー</button>
+        </div>
+        <div class="workspace-editor">
+          <textarea id="workspace-textarea" class="text-editor" aria-labelledby="workspace-heading" aria-describedby="workspace-note" spellcheck="false" placeholder="ここに入力、またはプロンプトを送る"></textarea>
+          <p id="workspace-note" class="workspace-note">下書きはこのページを開いている間だけ保持されます。</p>
+        </div>
+      </section>
+
+      <section class="library-panel" aria-label="保存済みプロンプト">
+        <div class="library-bar">
+          <div id="category-tabs" class="category-tabs" role="group" aria-label="用途で絞り込む"></div>
+          <button id="manage-categories" class="button button-line" type="button" aria-haspopup="dialog">用途を管理</button>
+        </div>
+        <div class="library-grid">
+          <section class="list-panel" aria-labelledby="list-heading">
+            <div class="panel-header">
+              <h2 id="list-heading">プロンプト</h2>
+              <button id="new-prompt" class="button button-primary" type="button">新規登録</button>
+            </div>
+            <div class="list-search">
+              <label class="visually-hidden" for="search">タイトル・本文を検索</label>
+              <div class="search-field">
+                <input id="search" type="search" autocomplete="off" placeholder="タイトル・本文を検索">
+              </div>
+            </div>
+            <p id="prompt-count" class="prompt-count"></p>
+            <div class="results">
+              <ul id="prompt-list" class="prompt-list" aria-label="プロンプト一覧"></ul>
+              <p id="list-empty" class="list-empty">登録済みのプロンプトがありません。</p>
+            </div>
+          </section>
+
+          <section class="detail-panel" aria-label="プロンプトの詳細">
+            <div id="detail-empty" class="detail-empty">
+              <div>
+                <span class="empty-mark" aria-hidden="true"></span>
+                <h2>プロンプトの詳細</h2>
+                <p>一覧から選ぶか、新規登録してください。</p>
+              </div>
+            </div>
+            <form id="prompt-form" class="editor-form" hidden>
+              <div class="panel-header">
+                <h2>プロンプトの詳細</h2>
+                <button id="send-workspace" class="button button-send" type="button">← 作業欄へ</button>
+              </div>
+              <div class="editor-fields">
+                <div class="field">
+                  <label for="prompt-title">タイトル</label>
+                  <input id="prompt-title" name="title" type="text" autocomplete="off" required>
+                </div>
+                <div class="field">
+                  <label for="prompt-body">本文</label>
+                  <textarea id="prompt-body" name="body" class="text-editor" spellcheck="false" required></textarea>
+                </div>
+                <div class="field">
+                  <label for="prompt-category">用途</label>
+                  <select id="prompt-category" name="category">
+                    <option value="">未分類</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="prompt-memo">使い方・改善点</label>
+                  <textarea id="prompt-memo" name="memo" rows="2"></textarea>
+                </div>
+              </div>
+              <p id="form-alert" class="form-alert alert" role="alert" hidden></p>
+              <div class="editor-footer">
+                <button id="delete-prompt" class="button button-danger" type="button" hidden>削除</button>
+                <button id="save-prompt" class="button button-primary" type="submit">保存</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+
+  <dialog id="category-dialog" aria-labelledby="category-dialog-heading">
+    <div class="dialog-header">
+      <h2 id="category-dialog-heading">用途を管理</h2>
+      <button id="close-categories" class="button button-line" type="button">閉じる</button>
+    </div>
+    <form id="category-form">
+      <div class="category-form-row">
+        <div class="field">
+          <label for="category-name">用途名</label>
+          <input id="category-name" type="text" autocomplete="off" required>
+        </div>
+        <button id="category-submit" class="button button-primary" type="submit">追加</button>
+        <button id="category-cancel-edit" class="button button-line" type="button" hidden>キャンセル</button>
+      </div>
+      <p id="category-alert" class="category-alert alert" role="alert" hidden></p>
+    </form>
+    <ul id="category-list" class="category-list" aria-label="登録済みの用途"></ul>
+  </dialog>
+
+  <dialog id="confirmation-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="dialog-header">
+      <h2 id="confirm-title">確認</h2>
+    </div>
+    <p id="confirm-message" class="dialog-message"></p>
+    <form method="dialog" class="dialog-footer">
+      <button id="confirm-cancel" class="button button-line" type="submit" value="cancel" autofocus>キャンセル</button>
+      <button id="confirm-accept" class="button button-primary" type="submit" value="confirm">続ける</button>
+    </form>
+  </dialog>
+
+  <dialog id="copy-dialog" aria-labelledby="copy-heading" aria-describedby="copy-help">
+    <div class="dialog-header">
+      <h2 id="copy-heading">本文をコピー</h2>
+    </div>
+    <p id="copy-help" class="dialog-message">選択した本文を <kbd>⌘C</kbd> または <kbd>Ctrl+C</kbd> でコピーしてください。</p>
+    <textarea id="copy-text" class="text-editor" aria-label="コピーする本文" readonly></textarea>
+    <form method="dialog" class="dialog-footer">
+      <button class="button button-line" type="submit">閉じる</button>
+    </form>
+  </dialog>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const STORAGE_KEY = 'promptcashier.library';
+    const VERSION = 1;
+    const byId = (id) => document.getElementById(id);
+    const workspace = byId('workspace-textarea');
+    const workspaceCopy = byId('workspace-copy');
+    const sendWorkspace = byId('send-workspace');
+    const categoryTabs = byId('category-tabs');
+    const search = byId('search');
+    const promptList = byId('prompt-list');
+    const promptForm = byId('prompt-form');
+    const promptTitle = byId('prompt-title');
+    const promptBody = byId('prompt-body');
+    const promptCategory = byId('prompt-category');
+    const promptMemo = byId('prompt-memo');
+    const formAlert = byId('form-alert');
+    const deletePrompt = byId('delete-prompt');
+    const categoryDialog = byId('category-dialog');
+    const categoryForm = byId('category-form');
+    const categoryName = byId('category-name');
+    const categoryList = byId('category-list');
+    const categoryAlert = byId('category-alert');
+    const confirmation = byId('confirmation-dialog');
+    const backupInput = byId('backup-file');
+    const appAlert = byId('app-alert');
+    const toast = byId('toast');
+
+    let library = { version: VERSION, categories: [], prompts: [] };
+    let storedSnapshot = null;
+    let recoveryRequired = false;
+    let filter = 'all';
+    let editor = null;
+    let categoryToEdit = null;
+    let workspaceRange = [0, 0];
+    let toastTimer;
+
+    function message(element, value = '') {
+      element.textContent = value;
+      element.hidden = !value;
+    }
+
+    function feedback(value) {
+      clearTimeout(toastTimer);
+      message(toast, value);
+      toastTimer = setTimeout(() => message(toast), 3600);
+    }
+
+    function element(tag, text = '', className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = className;
+      return node;
+    }
+
+    function button(text, className, action) {
+      const node = element('button', text, className);
+      node.type = 'button';
+      node.addEventListener('click', action);
+      return node;
+    }
+
+    function normalize(text) {
+      return text.normalize('NFKC').toLowerCase();
+    }
+
+    function isReservedCategoryName(key) {
+      return key === '未分類' || key === 'すべて';
+    }
+
+    function hasText(value) {
+      return typeof value === 'string' && value.trim().length > 0;
+    }
+
+    function newId(prefix) {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      return `${prefix}-${Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
+    }
+
+    function parseLibrary(source) {
+      const data = JSON.parse(source);
+      if (data?.version !== VERSION || !Array.isArray(data.categories) || !Array.isArray(data.prompts)) {
+        throw new Error('Unsupported backup structure');
+      }
+
+      const categoryIds = new Set();
+      const categoryNames = new Set();
+      const categories = data.categories.map((item) => {
+        if (!hasText(item?.id) || item.id === 'all' || item.id === 'uncategorized' || !hasText(item.name)) {
+          throw new Error('Invalid category');
+        }
+        const name = item.name.trim();
+        const nameKey = normalize(name);
+        if (categoryIds.has(item.id) || categoryNames.has(nameKey) || isReservedCategoryName(nameKey)) {
+          throw new Error('Duplicate category');
+        }
+        categoryIds.add(item.id);
+        categoryNames.add(nameKey);
+        return { id: item.id, name };
+      });
+
+      const promptIds = new Set();
+      const prompts = data.prompts.map((item) => {
+        if (!hasText(item?.id) || promptIds.has(item.id) || !hasText(item.title) || !hasText(item.body) ||
+            (item.categoryId !== null && !categoryIds.has(item.categoryId)) || typeof item.memo !== 'string' ||
+            typeof item.pinned !== 'boolean' || !Number.isSafeInteger(item.updatedAt) || item.updatedAt < 0) {
+          throw new Error('Invalid prompt');
+        }
+        promptIds.add(item.id);
+        return {
+          id: item.id,
+          title: item.title.trim(),
+          body: item.body,
+          categoryId: item.categoryId,
+          memo: item.memo,
+          pinned: item.pinned,
+          updatedAt: item.updatedAt,
+        };
+      });
+
+      return { version: VERSION, categories, prompts };
+    }
+
+    function loadLibrary() {
+      try {
+        storedSnapshot = localStorage.getItem(STORAGE_KEY);
+      } catch {
+        message(appAlert, 'この場所ではブラウザの保存領域を利用できません。Safariの通常ウインドウで同じHTMLを開いてください。');
+        return;
+      }
+      if (storedSnapshot !== null) {
+        try {
+          library = parseLibrary(storedSnapshot);
+        } catch {
+          recoveryRequired = true;
+          message(appAlert, '保存データを読み込めませんでした。以前のバックアップがあれば「復元」から読み込めます。');
+        }
+      }
+    }
+
+    function saveLibrary(next, errorTarget = appAlert, recovering = false) {
+      if (recoveryRequired && !recovering) {
+        message(errorTarget, '保存データを読み込めないため、更新できません。先にバックアップを復元してください。');
+        return false;
+      }
+      const json = JSON.stringify(next);
+      try {
+        if (localStorage.getItem(STORAGE_KEY) !== storedSnapshot) {
+          message(errorTarget, '別のタブで保存データが変わりました。入力を控えてから、このHTMLを開き直してください。');
+          return false;
+        }
+        localStorage.setItem(STORAGE_KEY, json);
+      } catch {
+        message(errorTarget, 'ブラウザに保存できませんでした。保存領域の空き容量やブラウザの設定を確認してください。');
+        return false;
+      }
+      storedSnapshot = json;
+      library = next;
+      recoveryRequired = false;
+      message(errorTarget);
+      message(appAlert);
+      return true;
+    }
+
+    function categoryLabel(id) {
+      return library.categories.find((category) => category.id === id)?.name ?? '未分類';
+    }
+
+    function matches() {
+      const terms = normalize(search.value).trim().split(/\s+/u).filter(Boolean);
+      return library.prompts.filter((prompt) => {
+        if (filter === 'uncategorized' && prompt.categoryId !== null) return false;
+        if (filter !== 'all' && filter !== 'uncategorized' && prompt.categoryId !== filter) return false;
+        const searchable = normalize(`${prompt.title}\n${prompt.body}`);
+        return terms.every((term) => searchable.includes(term));
+      }).sort((left, right) => Number(right.pinned) - Number(left.pinned) ||
+        right.updatedAt - left.updatedAt || left.title.localeCompare(right.title, 'ja') || left.id.localeCompare(right.id));
+    }
+
+    function renderTabs(focus = false) {
+      const items = [{ id: 'all', name: 'すべて' }, { id: 'uncategorized', name: '未分類' }, ...library.categories];
+      let activeTab;
+      categoryTabs.replaceChildren(...items.map(({ id, name }) => {
+        const tab = button(name, 'filter-button', () => {
+          filter = id;
+          renderTabs(true);
+          renderList();
+        });
+        tab.setAttribute('aria-pressed', String(id === filter));
+        tab.title = name;
+        if (id === filter) activeTab = tab;
+        return tab;
+      }));
+      if (focus) activeTab?.focus();
+    }
+
+    function renderList(focusId, focusClass = 'prompt-select') {
+      const results = matches();
+      let focusTarget;
+      promptList.replaceChildren(...results.map((prompt) => {
+        const row = element('li', '', 'prompt-row');
+        const select = button('', 'prompt-select', async () => {
+          if (editor?.id === prompt.id || !await confirmDiscard()) return;
+          showEditor(prompt);
+          renderList(prompt.id);
+        });
+        select.setAttribute('aria-pressed', String(editor?.id === prompt.id));
+        select.append(element('span', prompt.title, 'prompt-row-title'),
+          element('span', categoryLabel(prompt.categoryId), 'prompt-row-meta'));
+
+        const pin = button(prompt.pinned ? '★' : '☆', 'pin-button', () => {
+          const prompts = library.prompts.map((item) => item.id === prompt.id ? { ...item, pinned: !item.pinned } : item);
+          if (!saveLibrary({ ...library, prompts })) return;
+          renderList(prompt.id, 'pin-button');
+          feedback(prompt.pinned ? '固定を解除しました' : '一覧の上に固定しました');
+        });
+        pin.setAttribute('aria-pressed', String(prompt.pinned));
+        pin.setAttribute('aria-label', `「${prompt.title}」を固定`);
+        pin.title = prompt.pinned ? '固定を解除' : '一覧の上に固定';
+
+        const copy = button('コピー', 'row-copy', () => copyText(prompt.body));
+        copy.setAttribute('aria-label', `「${prompt.title}」をコピー`);
+        row.append(select, pin, copy);
+        if (prompt.id === focusId) focusTarget = focusClass === 'pin-button' ? pin : select;
+        return row;
+      }));
+      byId('prompt-count').textContent = `${results.length}件`;
+      const emptyText = library.prompts.length ? '条件に一致するプロンプトがありません。' : '「新規登録」からプロンプトを追加できます。';
+      message(byId('list-empty'), results.length ? '' : emptyText);
+      focusTarget?.focus();
+    }
+
+    function fillCategorySelect(selectedId) {
+      const options = [new Option('未分類', '')];
+      for (const category of library.categories) options.push(new Option(category.name, category.id));
+      promptCategory.replaceChildren(...options);
+      promptCategory.value = options.some((option) => option.value === selectedId) ? selectedId : '';
+    }
+
+    function editorFields() {
+      return {
+        title: promptTitle.value.trim(),
+        body: promptBody.value,
+        categoryId: promptCategory.value || null,
+        memo: promptMemo.value,
+      };
+    }
+
+    function editorIsDirty() {
+      return editor !== null && JSON.stringify(editorFields()) !== JSON.stringify(editor.baseline);
+    }
+
+    function updateSendButton() {
+      sendWorkspace.disabled = !hasText(promptBody.value);
+    }
+
+    function showEditor(prompt, categoryId = null, focus = false) {
+      promptTitle.value = prompt?.title ?? '';
+      promptBody.value = prompt?.body ?? '';
+      fillCategorySelect(prompt?.categoryId ?? categoryId);
+      promptMemo.value = prompt?.memo ?? '';
+      editor = { id: prompt?.id ?? null, baseline: editorFields() };
+      promptForm.hidden = false;
+      byId('detail-empty').hidden = true;
+      deletePrompt.hidden = !prompt;
+      message(formAlert);
+      updateSendButton();
+      if (focus) promptTitle.focus();
+    }
+
+    function showFirstMatch() {
+      const first = matches()[0];
+      if (first) {
+        showEditor(first);
+      } else {
+        editor = null;
+        promptForm.hidden = true;
+        byId('detail-empty').hidden = false;
+      }
+    }
+
+    function ask(title, text, action) {
+      if (confirmation.open) return Promise.resolve(false);
+      byId('confirm-title').textContent = title;
+      byId('confirm-message').textContent = text;
+      byId('confirm-accept').textContent = action;
+      confirmation.returnValue = '';
+      return new Promise((resolve) => {
+        confirmation.addEventListener('close', () => resolve(confirmation.returnValue === 'confirm'), { once: true });
+        confirmation.showModal();
+        byId('confirm-cancel').focus();
+      });
+    }
+
+    async function confirmDiscard() {
+      if (!editorIsDirty()) return true;
+      return ask('編集中の内容があります', '編集を破棄して別のプロンプトを開きますか？', '破棄する');
+    }
+
+    byId('new-prompt').addEventListener('click', async () => {
+      if (!await confirmDiscard()) return;
+      const initialCategory = library.categories.find(({ id }) => id === filter)?.id ?? null;
+      showEditor(null, initialCategory, true);
+      renderList();
+    });
+
+    promptForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = editorFields();
+      if (!fields.title || !hasText(fields.body)) {
+        message(formAlert, 'タイトルと本文を入力してください。');
+        (fields.title ? promptBody : promptTitle).focus();
+        return;
+      }
+
+      const existing = library.prompts.find(({ id }) => id === editor.id);
+      const prompt = {
+        id: existing?.id ?? newId('prompt'),
+        ...fields,
+        pinned: existing?.pinned ?? false,
+        updatedAt: Date.now(),
+      };
+      const prompts = existing ? library.prompts.map((item) => item.id === prompt.id ? prompt : item) : [...library.prompts, prompt];
+      if (!saveLibrary({ ...library, prompts }, formAlert)) return;
+      showEditor(prompt);
+      if (filter !== 'all' && filter !== (prompt.categoryId ?? 'uncategorized')) {
+        filter = prompt.categoryId ?? 'uncategorized';
+        renderTabs();
+      }
+      renderList();
+      feedback('プロンプトを保存しました');
+    });
+
+    promptForm.addEventListener('input', () => message(formAlert));
+    promptBody.addEventListener('input', updateSendButton);
+    search.addEventListener('input', () => renderList());
+
+    deletePrompt.addEventListener('click', async () => {
+      const prompt = library.prompts.find(({ id }) => id === editor?.id);
+      if (!prompt || !await ask('プロンプトを削除', `「${prompt.title}」を削除しますか？`, '削除する')) return;
+      const prompts = library.prompts.filter(({ id }) => id !== prompt.id);
+      if (!saveLibrary({ ...library, prompts }, formAlert)) return;
+      showFirstMatch();
+      renderList();
+      feedback('プロンプトを削除しました');
+    });
+
+    function resetCategoryForm() {
+      categoryToEdit = null;
+      categoryForm.reset();
+      byId('category-submit').textContent = '追加';
+      byId('category-cancel-edit').hidden = true;
+      message(categoryAlert);
+    }
+
+    function renderCategories() {
+      categoryList.replaceChildren(...library.categories.map((category) => {
+        const row = element('li', '', 'category-row');
+        const rename = button('改名', '', () => {
+          categoryToEdit = category.id;
+          categoryName.value = category.name;
+          byId('category-submit').textContent = '保存';
+          byId('category-cancel-edit').hidden = false;
+          message(categoryAlert);
+          categoryName.focus();
+          categoryName.select();
+        });
+        const remove = button('削除', '', () => removeCategory(category));
+        rename.setAttribute('aria-label', `「${category.name}」を改名`);
+        remove.setAttribute('aria-label', `「${category.name}」を削除`);
+        row.append(element('span', category.name), rename, remove);
+        return row;
+      }));
+    }
+
+    function refreshCategories() {
+      const selection = promptCategory.value;
+      fillCategorySelect(selection);
+      if (editor?.baseline.categoryId && !library.categories.some(({ id }) => id === editor.baseline.categoryId)) {
+        editor.baseline.categoryId = null;
+      }
+      renderTabs();
+      renderList();
+      renderCategories();
+    }
+
+    async function removeCategory(category) {
+      const count = library.prompts.filter(({ categoryId }) => categoryId === category.id).length;
+      const effect = count ? ` 分類されている${count}件は「未分類」に移ります。` : '';
+      if (!await ask('用途を削除', `「${category.name}」を削除しますか？${effect}`, '削除する')) return;
+      const categories = library.categories.filter(({ id }) => id !== category.id);
+      const prompts = library.prompts.map((prompt) => prompt.categoryId === category.id ? { ...prompt, categoryId: null } : prompt);
+      if (!saveLibrary({ ...library, categories, prompts }, categoryAlert)) return;
+      if (filter === category.id) filter = 'uncategorized';
+      if (categoryToEdit === category.id) resetCategoryForm();
+      refreshCategories();
+      categoryName.focus();
+      feedback('用途を削除しました');
+    }
+
+    byId('manage-categories').addEventListener('click', () => {
+      resetCategoryForm();
+      renderCategories();
+      categoryDialog.showModal();
+      categoryName.focus();
+    });
+    byId('close-categories').addEventListener('click', () => categoryDialog.close());
+    byId('category-cancel-edit').addEventListener('click', () => {
+      resetCategoryForm();
+      categoryName.focus();
+    });
+    categoryName.addEventListener('input', () => message(categoryAlert));
+    categoryForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = categoryName.value.trim();
+      const key = normalize(name);
+      if (!name) {
+        message(categoryAlert, '用途名を入力してください。');
+        return;
+      }
+      if (isReservedCategoryName(key) || library.categories.some((category) =>
+        category.id !== categoryToEdit && normalize(category.name) === key)) {
+        message(categoryAlert, 'この用途名はすでに使われています。');
+        return;
+      }
+      const editing = categoryToEdit !== null;
+      const categories = editing
+        ? library.categories.map((category) => category.id === categoryToEdit ? { ...category, name } : category)
+        : [...library.categories, { id: newId('category'), name }];
+      if (!saveLibrary({ ...library, categories }, categoryAlert)) return;
+      resetCategoryForm();
+      refreshCategories();
+      categoryName.focus();
+      feedback(editing ? '用途名を変更しました' : '用途を追加しました');
+    });
+
+    function rememberWorkspaceRange() {
+      workspaceRange = [workspace.selectionStart, workspace.selectionEnd];
+      workspaceCopy.disabled = workspace.value.length === 0;
+    }
+
+    for (const event of ['input', 'select', 'keyup', 'click', 'blur']) {
+      workspace.addEventListener(event, rememberWorkspaceRange);
+    }
+    workspaceCopy.addEventListener('click', () => copyText(workspace.value));
+    sendWorkspace.addEventListener('click', () => {
+      workspace.setRangeText(promptBody.value, ...workspaceRange, 'end');
+      workspace.focus();
+      rememberWorkspaceRange();
+      feedback('作業欄に挿入しました');
+    });
+
+    function copyWithSelection(text) {
+      const previous = document.activeElement;
+      const field = element('textarea');
+      field.value = text;
+      field.readOnly = true;
+      field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+      document.body.append(field);
+      field.focus({ preventScroll: true });
+      field.select();
+      try {
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        field.remove();
+        previous?.focus({ preventScroll: true });
+      }
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback('クリップボードにコピーしました');
+        return;
+      } catch {
+        if (copyWithSelection(text)) {
+          feedback('クリップボードにコピーしました');
+          return;
+        }
+      }
+      const dialog = byId('copy-dialog');
+      const field = byId('copy-text');
+      field.value = text;
+      dialog.showModal();
+      field.focus();
+      field.select();
+    }
+
+    byId('export-backup').addEventListener('click', () => {
+      if (recoveryRequired) {
+        message(appAlert, '保存データを読み込めないため、バックアップを作成できません。');
+        return;
+      }
+      const blob = new Blob([JSON.stringify(library, null, 2) + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = element('a');
+      link.href = url;
+      const date = new Date();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      link.download = `promptcashier-${date.getFullYear()}-${month}-${day}.json`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+      feedback('バックアップを書き出しました');
+    });
+
+    byId('import-backup').addEventListener('click', () => backupInput.click());
+    backupInput.addEventListener('change', async () => {
+      const file = backupInput.files[0];
+      backupInput.value = '';
+      if (!file) return;
+      let restored;
+      try {
+        restored = parseLibrary(await file.text());
+      } catch {
+        message(appAlert, 'バックアップを読み込めませんでした。PromptCashierで書き出したJSONファイルを選んでください。');
+        return;
+      }
+      const current = recoveryRequired ? '読み込み不可' : `${library.prompts.length}件`;
+      const editorWarning = editorIsDirty() ? ' 編集中の内容も破棄されます。' : '';
+      const detail = `現在のプロンプトは${current}、バックアップは${restored.prompts.length}件です。一覧全体を置き換えますか？${editorWarning}`;
+      if (!await ask('バックアップを復元', detail, '復元する')) return;
+      if (!saveLibrary(restored, appAlert, true)) return;
+      filter = 'all';
+      search.value = '';
+      showFirstMatch();
+      renderTabs();
+      renderList();
+      feedback('バックアップを復元しました');
+    });
+
+    window.addEventListener('storage', (event) => {
+      if ((event.key === STORAGE_KEY || event.key === null) && event.newValue !== storedSnapshot) {
+        message(appAlert, '別のタブで保存データが変わりました。最新の一覧を見るには、このHTMLを開き直してください。');
+      }
+    });
+    window.addEventListener('beforeunload', (event) => {
+      if (editorIsDirty()) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    });
+
+    loadLibrary();
+    showFirstMatch();
+    renderTabs();
+    renderList();
+    rememberWorkspaceRange();
+  })();
+  </script>
+</body>
+</html>
