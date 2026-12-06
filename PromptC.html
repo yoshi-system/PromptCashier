@@ -726,7 +726,7 @@
       </div>
       <div class="backup-controls" role="group" aria-label="バックアップ">
         <button id="export-backup" class="button" type="button">バックアップを書き出す</button>
-        <button id="import-backup" class="button button-line" type="button">復元</button>
+        <button id="import-backup" class="button button-line" type="button" aria-haspopup="dialog" aria-controls="import-dialog">データ取込</button>
         <input id="backup-file" type="file" accept=".json,application/json" hidden>
       </div>
     </div>
@@ -864,6 +864,18 @@
     <ul id="category-list" class="category-list" aria-label="登録済みの用途"></ul>
   </dialog>
 
+  <dialog id="import-dialog" aria-labelledby="import-title" aria-describedby="import-message">
+    <div class="dialog-header">
+      <h2 id="import-title">データ取込</h2>
+    </div>
+    <p id="import-message" class="dialog-message"></p>
+    <form id="import-form" method="dialog" class="dialog-footer">
+      <button class="button button-line" type="submit" value="cancel" autofocus>キャンセル</button>
+      <button class="button button-line" type="submit" value="replace">リストを置き換える</button>
+      <button id="import-append" class="button button-primary" type="submit" value="append">リストに追加する</button>
+    </form>
+  </dialog>
+
   <dialog id="confirmation-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
     <div class="dialog-header">
       <h2 id="confirm-title">確認</h2>
@@ -892,15 +904,10 @@
 
     const STORAGE_KEY = 'promptcashier.preview.library';
     const VERSION = 1;
-    const RESTORE_LIMITS = {
+    const LIBRARY_LIMITS = {
       bytes: 16 * 1024 * 1024,
       categories: 1_000,
       prompts: 10_000,
-      id: 128,
-      name: 1_024,
-      title: 2_048,
-      body: 1_048_576,
-      memo: 131_072,
     };
     const OFFICIAL_SITE_URL = 'https://yoshi-system.childsdaysmemory.com';
     const byId = (id) => document.getElementById(id);
@@ -928,6 +935,7 @@
     const categoryList = byId('category-list');
     const categoryAlert = byId('category-alert');
     const confirmation = byId('confirmation-dialog');
+    const importDialog = byId('import-dialog');
     const backupInput = byId('backup-file');
     const appAlert = byId('app-alert');
     const toast = byId('toast');
@@ -939,6 +947,8 @@
     let promptIndex = { source: null, sorted: [], byId: new Map() };
     let storedSnapshot = null;
     let recoveryRequired = false;
+    let importMode = null;
+    let importing = false;
     let filter = 'all';
     let editor = null;
     let editorRevision = 0;
@@ -995,42 +1005,34 @@
       return `${prefix}-${Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
     }
 
-    class RestoreLimitError extends Error {}
+    class LibraryLimitError extends Error {}
 
-    function checkRestoreLength(value, max, label) {
-      if (typeof value === 'string' && value.length > max) {
-        throw new RestoreLimitError(`${label}の長さが復元の上限（${max.toLocaleString('ja-JP')}文字相当）を超えています。`);
+    function backupBlob(json) {
+      return new Blob([json, '\n'], { type: 'application/json' });
+    }
+
+    function checkBackupSize(bytes, previousBytes = 0) {
+      if (bytes > Math.max(LIBRARY_LIMITS.bytes, previousBytes)) {
+        throw new LibraryLimitError('バックアップの容量が上限（16 MiB）を超えています。');
       }
     }
 
-    function checkRestoreLimits({ categories, prompts }) {
-      const limits = RESTORE_LIMITS;
-      if (categories.length > limits.categories) {
-        throw new RestoreLimitError('用途の件数が復元の上限（1,000件）を超えています。');
+    function checkLibraryCounts({ categories, prompts }, previous) {
+      if (categories.length > Math.max(LIBRARY_LIMITS.categories, previous?.categories.length ?? 0)) {
+        throw new LibraryLimitError('用途の件数が上限（1,000件）を超えています。');
       }
-      if (prompts.length > limits.prompts) {
-        throw new RestoreLimitError('プロンプトの件数が復元の上限（10,000件）を超えています。');
-      }
-      for (const category of categories) {
-        checkRestoreLength(category?.id, limits.id, '用途ID');
-        checkRestoreLength(category?.name, limits.name, '用途名');
-      }
-      for (const prompt of prompts) {
-        checkRestoreLength(prompt?.id, limits.id, 'プロンプトID');
-        checkRestoreLength(prompt?.categoryId, limits.id, '用途ID');
-        checkRestoreLength(prompt?.title, limits.title, 'タイトル');
-        checkRestoreLength(prompt?.body, limits.body, '本文');
-        checkRestoreLength(prompt?.memo, limits.memo, '使い方・改善点');
+      if (prompts.length > Math.max(LIBRARY_LIMITS.prompts, previous?.prompts.length ?? 0)) {
+        throw new LibraryLimitError('プロンプトの件数が上限（10,000件）を超えています。');
       }
     }
 
-    function parseLibrary(source, restoring = false) {
+    function parseLibrary(source, importingBackup = false) {
       const data = JSON.parse(source);
       if (data?.version !== VERSION || !Array.isArray(data.categories) || !Array.isArray(data.prompts)) {
         throw new Error('Unsupported backup structure');
       }
 
-      if (restoring) checkRestoreLimits(data);
+      if (importingBackup) checkLibraryCounts(data);
       const categoryIds = new Set();
       const categoryNames = new Set();
       const categories = data.categories.map((item) => {
@@ -1069,6 +1071,47 @@
       return { version: VERSION, categories, prompts };
     }
 
+    function reserveImportedId(id, usedIds, prefix) {
+      while (usedIds.has(id)) id = newId(prefix);
+      usedIds.add(id);
+      return id;
+    }
+
+    function promptContentKey({ title, body, categoryId, memo }) {
+      return JSON.stringify([title, body, categoryId, memo]);
+    }
+
+    function mergeLibraries(current, incoming) {
+      const categories = [...current.categories];
+      const categoryIds = new Set(categories.map(({ id }) => id));
+      const idsByName = new Map(categories.map(({ id, name }) => [normalize(name), id]));
+      const categoryIdMap = new Map();
+      for (const { id, name } of incoming.categories) {
+        const key = normalize(name);
+        let targetId = idsByName.get(key);
+        if (targetId === undefined) {
+          targetId = reserveImportedId(id, categoryIds, 'category');
+          categories.push({ id: targetId, name });
+          idsByName.set(key, targetId);
+        }
+        categoryIdMap.set(id, targetId);
+      }
+
+      const prompts = [...current.prompts];
+      const promptIds = new Set(prompts.map(({ id }) => id));
+      const contentKeys = new Set(prompts.map(promptContentKey));
+      for (const prompt of incoming.prompts) {
+        const categoryId = prompt.categoryId === null ? null : categoryIdMap.get(prompt.categoryId);
+        const key = promptContentKey({ ...prompt, categoryId });
+        if (contentKeys.has(key)) continue;
+        contentKeys.add(key);
+        const id = reserveImportedId(prompt.id, promptIds, 'prompt');
+        prompts.push({ ...prompt, id, categoryId });
+      }
+
+      return { version: VERSION, categories, prompts };
+    }
+
     function loadLibrary() {
       try {
         storedSnapshot = localStorage.getItem(STORAGE_KEY);
@@ -1081,7 +1124,7 @@
           library = parseLibrary(storedSnapshot);
         } catch {
           recoveryRequired = true;
-          message(appAlert, '保存データを読み込めませんでした。以前のバックアップがあれば「復元」から読み込めます。');
+          message(appAlert, '保存データを読み込めませんでした。以前のバックアップがあれば「データ取込」の「リストを置き換える」で復元できます。');
         }
       }
     }
@@ -1115,7 +1158,15 @@
           message(errorTarget, lockError);
           return false;
         }
-        const json = JSON.stringify(next);
+        const json = next === library ? state.snapshot : JSON.stringify(next);
+        if (next !== library) {
+          // Allow older libraries to shrink without growing past their existing limits.
+          checkLibraryCounts(next, recovering ? undefined : library);
+          const bytes = backupBlob(json).size;
+          const previousBytes = !recovering && bytes > LIBRARY_LIMITS.bytes && state.snapshot !== null
+            ? backupBlob(state.snapshot).size : 0;
+          checkBackupSize(bytes, previousBytes);
+        }
         return await locks.request(`${STORAGE_KEY}.write`, { mode: 'exclusive', ifAvailable: true }, (lock) => {
           if (!lock) {
             message(errorTarget, 'ほかの保存処理が進行中です。少し待ってからやり直してください。');
@@ -1144,11 +1195,11 @@
           onSaved?.();
           return true;
         });
-      } catch {
+      } catch (error) {
         if (committed) {
           message(appAlert, 'データは保存されました。表示を更新できないため、このHTMLを開き直してください。');
         } else {
-          message(errorTarget, lockError);
+          message(errorTarget, error instanceof LibraryLimitError ? error.message : lockError);
         }
         return committed;
       }
@@ -1839,7 +1890,14 @@
         message(appAlert, '保存データを読み込めないため、バックアップを作成できません。');
         return;
       }
-      const blob = new Blob([JSON.stringify(library) + '\n'], { type: 'application/json' });
+      const blob = backupBlob(JSON.stringify(library));
+      let exportWarning = '';
+      try {
+        checkLibraryCounts(library);
+        checkBackupSize(blob.size);
+      } catch (error) {
+        exportWarning = `${error.message} 復元用には、リストを上限内に整理してから再度書き出してください。`;
+      }
       const url = URL.createObjectURL(blob);
       const link = element('a');
       link.href = url;
@@ -1851,40 +1909,85 @@
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
+      message(appAlert, exportWarning);
       feedback('バックアップを書き出しました');
     });
 
-    byId('import-backup').addEventListener('click', () => backupInput.click());
-    backupInput.addEventListener('change', async () => {
-      const file = backupInput.files[0];
-      backupInput.value = '';
-      if (!file) return;
-      if (file.size > RESTORE_LIMITS.bytes) {
-        message(appAlert, 'バックアップのファイルサイズが復元の上限（16 MiB）を超えています。');
-        return;
-      }
-      let restored;
-      try {
-        restored = parseLibrary(await file.text(), true);
-      } catch (error) {
-        message(appAlert, error instanceof RestoreLimitError
-          ? error.message
-          : 'バックアップを読み込めませんでした。PromptCashierで書き出したJSONファイルを選んでください。');
-        return;
-      }
+    async function replaceLibrary(incoming) {
       const current = recoveryRequired ? '読み込み不可' : `${library.prompts.length}件`;
       const editorWarning = editorIsDirty() ? ' 編集中の内容も破棄されます。' : '';
-      const detail = `現在のプロンプトは${current}、バックアップは${restored.prompts.length}件です。一覧全体を置き換えますか？${editorWarning}`;
+      const detail = `現在のプロンプトは${current}、取込元は${incoming.prompts.length}件です。一覧全体を置き換えますか？${editorWarning}`;
       const state = captureSaveState();
-      if (!await ask('バックアップを復元', detail, '復元する')) return;
-      await saveLibrary(restored, { recovering: true, state, onSaved: () => {
+      if (!await ask('リストを置き換える', detail, '置き換える')) return;
+      await saveLibrary(incoming, { recovering: true, state, onSaved: () => {
         filter = 'all';
         search.value = '';
         showFirstMatch();
         renderTabs();
         renderList();
-        feedback('バックアップを復元しました');
+        feedback('リストを置き換えました');
       } });
+    }
+
+    async function appendLibrary(incoming) {
+      const merged = mergeLibraries(library, incoming);
+      const addedPrompts = merged.prompts.length - library.prompts.length;
+      const addedCategories = merged.categories.length - library.categories.length;
+      const skipped = incoming.prompts.length - addedPrompts;
+      const summary = `プロンプトを${addedPrompts}件追加しました（重複${skipped}件をスキップ）` +
+        (addedCategories ? `。用途を${addedCategories}件追加しました。` : '');
+      if (!addedPrompts && !addedCategories) {
+        await saveLibrary(library, { onSaved: () => feedback(summary) });
+        return;
+      }
+
+      await saveLibrary(merged, { onSaved: () => {
+        if (!editor) showFirstMatch();
+        refreshCategories();
+        feedback(summary);
+      } });
+    }
+
+    byId('import-backup').addEventListener('click', () => {
+      if (importing) return;
+      byId('import-append').disabled = recoveryRequired;
+      message(byId('import-message'), recoveryRequired
+        ? '保存データを読み込めません。リストを置き換えるとバックアップから復元できます。'
+        : 'PromptCashierで書き出したJSONファイルを選んでください。');
+      importDialog.showModal();
+    });
+    byId('import-form').addEventListener('submit', (event) => {
+      const mode = event.submitter?.value;
+      if (mode !== 'append' && mode !== 'replace') return;
+      event.preventDefault();
+      importDialog.close();
+      importMode = mode;
+      backupInput.click();
+    });
+    backupInput.addEventListener('cancel', () => { importMode = null; });
+    backupInput.addEventListener('change', async () => {
+      const file = backupInput.files[0];
+      const mode = importMode;
+      backupInput.value = '';
+      importMode = null;
+      if (!file || !mode || importing) return;
+      importing = true;
+      try {
+        let incoming;
+        try {
+          checkBackupSize(file.size);
+          incoming = parseLibrary(await file.text(), true);
+        } catch (error) {
+          message(appAlert, error instanceof LibraryLimitError
+            ? error.message
+            : 'ファイルを読み込めませんでした。PromptCashierで書き出したJSONファイルを選んでください。');
+          return;
+        }
+        if (mode === 'append') await appendLibrary(incoming);
+        else await replaceLibrary(incoming);
+      } finally {
+        importing = false;
+      }
     });
 
     window.addEventListener('storage', (event) => {
