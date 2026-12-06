@@ -4,13 +4,11 @@
 
 ## 起動
 
-「データ取込」を使うには、このリポジトリの [PromptC.html](./PromptC.html) をダウンロードし、ブラウザの通常ウインドウで開きます。
-
-公開済みの v1.0.0 には「復元」ボタンがあります。以下は v1.0.0 の配布ファイルの起動方法です。[PromptCashier v1.0.0](https://github.com/ShogoNeer/PromptCashier/releases/tag/v1.0.0)
+配布ファイルは、リリースページの Assets からダウンロードできます。[PromptCashier v1.1.0](https://github.com/yoshi-system/PromptCashier/releases/tag/v1.1.0)
 
 - 単体版は `PromptC.html` をブラウザの通常ウインドウで開きます。
-- Windows x64で専用アイコンを使う場合は、`Windows版_PromptC_アイコンあり.exe` と `PromptC.html` を同じフォルダーに保存し、EXEを開きます。起動ファイルは未署名です。
-- macOSでFinder用アイコンを使う場合は、`Mac版_PromptC_アイコンあり.zip` を標準のアーカイブユーティリティで展開し、同梱の `PromptC.html` を開きます。
+- Windows x64で専用アイコンを使う場合は、`PromptCashier-Windows-x64.exe` と `PromptC.html` を同じフォルダーに保存し、EXEを開きます。起動ファイルは未署名です。
+- macOSでFinder用アイコンを使う場合は、`PromptCashier-macOS.zip` を標準のアーカイブユーティリティで展開し、同梱の `PromptC.html` を開きます。
 
 ## 使い方
 
