@@ -4,7 +4,7 @@
 
 ## 起動
 
-配布ファイルは、リリースページの Assets からダウンロードできます。[PromptCashier v1.1.0](https://github.com/yoshi-system/PromptCashier/releases/tag/v1.1.0)
+配布ファイルは、リリースページにある各ファイルのリンクからダウンロードできます。[PromptCashier v1.1.0](https://github.com/yoshi-system/PromptCashier/releases/tag/v1.1.0)
 
 - 単体版は `PromptC.html` をブラウザの通常ウインドウで開きます。
 - Windows x64で専用アイコンを使う場合は、`PromptCashier-Windows-x64.exe` と `PromptC.html` を同じフォルダーに保存し、EXEを開きます。起動ファイルは未署名です。
